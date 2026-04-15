@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics SA — Full Revision</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Outfit:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+:root{
+  --bg:#08080e;--s1:#101018;--s2:#16161f;--s3:#1e1e2a;
+  --brd:#2a2a3d;--tx:#d8d8e8;--dim:#7a7a98;
+  --blue:#4d8aff;--red:#ff5c5c;--teal:#3dd6c8;--gold:#ffc640;
+  --purple:#b06cff;--orange:#ff8a3a;--pink:#f25c9a;--cyan:#22d3ee;
+  --green:#34d399;
+  --r:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:60px;}
+body{font-family:'Lora',Georgia,serif;background:var(--bg);color:var(--tx);line-height:1.75;font-size:16.5px;}
+::-webkit-scrollbar{width:7px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--brd);border-radius:4px;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(8,8,14,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--brd);padding:0 16px;}
+.nv{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none;}
+.nv::-webkit-scrollbar{display:none;}
+.nv a{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--dim);text-decoration:none;padding:5px 10px;border-radius:5px;white-space:nowrap;border:1px solid transparent;transition:.2s;}
+.nv a:hover{color:var(--blue);border-color:var(--blue);background:rgba(77,138,255,.07);}
+
+.hero{padding:100px 20px 50px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(77,138,255,.1) 0%,transparent 55%);}
+.hero h1{font-family:'Outfit',sans-serif;font-size:clamp(32px,5.5vw,58px);font-weight:800;background:linear-gradient(135deg,var(--blue),var(--teal),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:10px;}
+.hero p{color:var(--dim);font-size:17px;max-width:620px;margin:0 auto 16px;}
+
+main{max-width:880px;margin:0 auto;padding:10px 18px 100px;}
+
+.sec{margin-bottom:50px;border:1px solid var(--brd);border-radius:var(--r);overflow:hidden;}
+.sec-h{padding:20px 24px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:.15s;}
+.sec-h:hover{background:var(--s1);}
+.sec-h .n{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;padding:5px 10px;border-radius:5px;flex-shrink:0;}
+.sec-h h2{font-family:'Outfit',sans-serif;font-size:20px;font-weight:600;flex:1;}
+.sec-h .tg{font-size:18px;color:var(--dim);transition:transform .3s;}
+.sec.o .tg{transform:rotate(45deg);}
+.sec-b{display:none;padding:0 24px 24px;}
+.sec.o .sec-b{display:block;}
+
+.c1 .n{background:rgba(77,138,255,.13);color:var(--blue);}
+.c2 .n{background:rgba(255,92,92,.13);color:var(--red);}
+.c3 .n{background:rgba(61,214,200,.13);color:var(--teal);}
+.c4 .n{background:rgba(255,198,64,.13);color:var(--gold);}
+.c5 .n{background:rgba(176,108,255,.13);color:var(--purple);}
+.c6 .n{background:rgba(255,138,58,.13);color:var(--orange);}
+.c7 .n{background:rgba(242,92,154,.13);color:var(--pink);}
+.c8 .n{background:rgba(34,211,238,.13);color:var(--cyan);}
+
+.sec-b h3{font-family:'Outfit',sans-serif;font-size:17px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--brd);}
+.sec-b h4{font-family:'Outfit',sans-serif;font-size:15px;font-weight:600;margin:18px 0 6px;color:var(--tx);}
+.sec-b p{margin-bottom:10px;}
+
+.f{background:var(--s1);border:1px solid var(--brd);border-left:3px solid var(--blue);border-radius:0 var(--r) var(--r) 0;padding:14px 18px;margin:12px 0;font-size:17px;text-align:center;overflow-x:auto;}
+.f.k{border-left-color:var(--gold);background:rgba(255,198,64,.03);}
+
+.kp{background:rgba(61,214,200,.05);border:1px solid rgba(61,214,200,.18);border-radius:var(--r);padding:12px 16px;margin:12px 0;font-size:14.5px;}
+.kp::before{content:'KEY → ';color:var(--teal);font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.5px;}
+
+.warn{background:rgba(255,92,92,.05);border:1px solid rgba(255,92,92,.18);border-radius:var(--r);padding:12px 16px;margin:12px 0;font-size:14.5px;}
+.warn::before{content:'WATCH OUT → ';color:var(--red);font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.5px;}
+
+.tip{background:rgba(176,108,255,.05);border:1px solid rgba(176,108,255,.18);border-radius:var(--r);padding:12px 16px;margin:12px 0;font-size:14.5px;}
+.tip::before{content:'EXAM TIP → ';color:var(--purple);font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.5px;}
+
+.ex{background:var(--s2);border:1px solid var(--brd);border-radius:var(--r);padding:16px 18px;margin:14px 0;}
+.ex-t{font-family:'IBM Plex Mono',monospace;font-size:11px;text-transform:uppercase;color:var(--purple);letter-spacing:1px;margin-bottom:8px;}
+.st{color:var(--teal);font-weight:600;}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;}
+th,td{padding:9px 12px;text-align:left;border:1px solid var(--brd);}
+th{background:var(--s1);font-family:'Outfit',sans-serif;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--dim);}
+td{background:var(--s2);}
+
+.graph{margin:16px auto;text-align:center;}
+.graph svg{max-width:100%;height:auto;display:block;margin:0 auto;}
+.graph-cap{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--dim);margin-top:6px;text-align:center;}
+
+@media(max-width:600px){body{font-size:15px;}.sec-b{padding:0 14px 14px;}.sec-h{padding:14px;}.f{font-size:15px;padding:10px;}}
+</style>
+</head>
+<body>
+
+<nav><div class="nv">
+<a href="#k">Kinematics</a><a href="#d">Dynamics</a><a href="#st">Statics</a><a href="#c">Conservation</a><a href="#shm">SHM</a><a href="#fl">Fluids</a><a href="#ss">Stress-Strain</a><a href="#he">Heat Engines</a>
+</div></nav>
+
+<div class="hero">
+<h1>Physics SA Crash Course</h1>
+<p>Complete theory + graphs + worked examples from your NIS/CIE curriculum. Every section starts expanded. Scroll and learn.</p>
+</div>
+
+<main>
+
+<!-- ===================== 1. KINEMATICS ===================== -->
+<div class="sec c1 o" id="k">
+<div class="sec-h" onclick="this.parentElement.classList.toggle('o')">
+<span class="n">01</span><h2>Kinematics</h2><span class="tg">+</span>
+</div>
+<div class="sec-b">
+
+<h3>Scalar vs Vector Quantities</h3>
+<table>
+<tr><th>Scalars (magnitude only)</th><th>Vectors (magnitude + direction)</th></tr>
+<tr><td>Distance, speed, mass, energy, time, temperature, power</td><td>Displacement, velocity, acceleration, force, momentum, field strength</td></tr>
+</table>
+
+<h3>Displacement vs Distance</h3>
+<p><strong>Displacement</strong>: shortest straight-line distance from start to finish, with a direction stated. It's a vector.</p>
+<p><strong>Distance</strong>: total length of the path travelled. Scalar. Always positive. Can never be less than displacement magnitude.</p>
+<div class="tip">If someone walks 3 m east then 4 m north, distance = 7 m, but displacement = 5 m (by Pythagoras) at angle arctan(4/3) from east.</div>
+
+<h3>Speed and Velocity</h3>
+<div class="f">$$\text{speed} = \frac{\text{distance}}{\text{time}} \qquad \text{velocity} = \frac{\text{displacement}}{\text{time}}$$</div>
+<p><strong>Instantaneous velocity</strong> = velocity at a specific moment = gradient of tangent to s-t graph at that point.</p>
+<p><strong>Average velocity</strong> = total displacement / total time.</p>
+
+<h3>Acceleration</h3>
+<div class="f k">$$a = \frac{v - u}{t} = \frac{\Delta v}{\Delta t}$$</div>
+<p>Acceleration is the rate of change of velocity. Vector. Unit: m s⁻². Negative acceleration can mean slowing down (if moving in positive direction) or speeding up (if moving in negative direction).</p>
+<div class="warn">Deceleration ≠ negative acceleration. Deceleration means the object is slowing down. An object moving left with negative velocity that has negative acceleration is actually speeding up.</div>
+
+<h3>Displacement-Time Graphs</h3>
+<div class="graph">
+<svg viewBox="0 0 520 280" xmlns="http://www.w3.org/2000/svg">
+<rect width="520" height="280" fill="#101018" rx="8"/>
+<!-- axes -->
+<line x1="60" y1="240" x2="490" y2="240" stroke="#3a3a50" stroke-width="1.5"/>
+<line x1="60" y1="240" x2="60" y2="20" stroke="#3a3a50" stroke-width="1.5"/>
+<text x="280" y="268" fill="#7a7a98" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">time / s</text>
+<text x="18" y="130" fill="#7a7a98" font-family="IBM Plex Mono" font-size="11" text-anchor="middle" transform="rotate(-90,18,130)">displacement / m</text>
+<!-- stationary -->
+<line x1="70" y1="180" x2="140" y2="180" stroke="#4d8aff" stroke-width="2.5"/>
+<text x="105" y="172" fill="#4d8aff" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">stationary</text>
+<!-- constant velocity -->
+<line x1="160" y1="200" x2="260" y2="100" stroke="#3dd6c8" stroke-width="2.5"/>
+<text x="210" y="138" fill="#3dd6c8" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">const. v</text>
+<!-- increasing velocity (curve up) -->
+<path d="M280,210 Q330,200 370,140 Q400,90 440,40" stroke="#ffc640" stroke-width="2.5" fill="none"/>
+<text x="380" y="120" fill="#ffc640" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">accel.</text>
+<!-- decreasing velocity (curve flattening) -->
+<path d="M280,210 Q310,170 350,155 Q400,145 460,140" stroke="#ff5c5c" stroke-width="2.5" fill="none" stroke-dasharray="6,3"/>
+<text x="420" y="160" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">decel.</text>
+<!-- gradient annotation -->
+<text x="80" y="38" fill="#7a7a98" font-family="IBM Plex Mono" font-size="10">gradient = velocity</text>
+</svg>
+<div class="graph-cap">Displacement-time graphs: gradient = velocity</div>
+</div>
+
+<h3>Velocity-Time Graphs</h3>
+<div class="graph">
+<svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg">
+<rect width="520" height="300" fill="#101018" rx="8"/>
+<line x1="60" y1="250" x2="490" y2="250" stroke="#3a3a50" stroke-width="1.5"/>
+<line x1="60" y1="250" x2="60" y2="20" stroke="#3a3a50" stroke-width="1.5"/>
+<text x="280" y="278" fill="#7a7a98" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">time / s</text>
+<text x="18" y="135" fill="#7a7a98" font-family="IBM Plex Mono" font-size="11" text-anchor="middle" transform="rotate(-90,18,135)">velocity / m s⁻¹</text>
+<!-- const vel -->
+<line x1="70" y1="140" x2="150" y2="140" stroke="#4d8aff" stroke-width="2.5"/>
+<text x="110" y="130" fill="#4d8aff" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">a=0</text>
+<!-- const positive accel -->
+<line x1="170" y1="220" x2="270" y2="80" stroke="#3dd6c8" stroke-width="2.5"/>
+<text x="230" y="136" fill="#3dd6c8" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">a>0 const</text>
+<!-- const negative accel -->
+<line x1="290" y1="80" x2="390" y2="200" stroke="#ff5c5c" stroke-width="2.5"/>
+<text x="350" y="125" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">a&lt;0 const</text>
+<!-- area annotation -->
+<polygon points="170,220 170,250 270,250 270,80" fill="rgba(61,214,200,0.1)" stroke="none"/>
+<text x="220" y="245" fill="#3dd6c8" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">area = displacement</text>
+<text x="80" y="38" fill="#7a7a98" font-family="IBM Plex Mono" font-size="10">gradient = acceleration</text>
+<text x="80" y="52" fill="#7a7a98" font-family="IBM Plex Mono" font-size="10">area under = displacement</text>
+</svg>
+<div class="graph-cap">Velocity-time graphs: gradient = acceleration, area = displacement</div>
+</div>
+
+<div class="kp">To find instantaneous acceleration from a v-t curve, draw a tangent at that point and measure its gradient.</div>
+
+<h3>The SUVAT Equations</h3>
+<p>These apply ONLY when acceleration is constant (uniform acceleration).</p>
+<div class="f k">$$v = u + at$$</div>
+<div class="f k">$$s = ut + \tfrac{1}{2}at^2$$</div>
+<div class="f k">$$s = \tfrac{1}{2}(u + v)t$$</div>
+<div class="f k">$$v^2 = u^2 + 2as$$</div>
+<div class="f">$$s = vt - \tfrac{1}{2}at^2 \quad \text{(less common but useful)}$$</div>
+
+<table>
+<tr><th>Variable</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>\(s\)</td><td>Displacement</td><td>m</td></tr>
+<tr><td>\(u\)</td><td>Initial velocity</td><td>m/s</td></tr>
+<tr><td>\(v\)</td><td>Final velocity</td><td>m/s</td></tr>
+<tr><td>\(a\)</td><td>Acceleration</td><td>m/s²</td></tr>
+<tr><td>\(t\)</td><td>Time</td><td>s</td></tr>
+</table>
+
+<div class="tip">Strategy: write down what you know (3 of 5 variables), identify what you need, pick the equation that has all 4 of those variables.</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example 1</div>
+<p>A ball is thrown upward at 20 m/s. Find (a) max height, (b) total time in air. Take \(g = 9.81\) m/s².</p>
+<p><span class="st">Setup:</span> At max height, \(v = 0\). Taking upward as positive: \(u = 20\), \(v = 0\), \(a = -9.81\).</p>
+<p><span class="st">(a)</span> \(v^2 = u^2 + 2as \Rightarrow 0 = 400 + 2(-9.81)s \Rightarrow s = \frac{400}{19.62} = 20.4\) m</p>
+<p><span class="st">(b)</span> \(v = u + at \Rightarrow 0 = 20 - 9.81t \Rightarrow t_{\text{up}} = 2.04\) s. Total = \(2 \times 2.04 = 4.08\) s (by symmetry).</p>
+</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example 2</div>
+<p>A car brakes from 30 m/s to rest over 45 m. Find (a) deceleration, (b) time taken.</p>
+<p>\(u = 30\), \(v = 0\), \(s = 45\).</p>
+<p><span class="st">(a)</span> \(v^2 = u^2 + 2as \Rightarrow 0 = 900 + 2a(45) \Rightarrow a = -10\) m/s²</p>
+<p><span class="st">(b)</span> \(v = u + at \Rightarrow 0 = 30 + (-10)t \Rightarrow t = 3\) s</p>
+</div>
+
+<h3>Free Fall</h3>
+<p>Free fall = motion under gravity alone (no air resistance). All objects have the same acceleration \(g = 9.81\) m/s² regardless of mass.</p>
+<p>With \(u = 0\): \(\quad v = gt, \quad h = \tfrac{1}{2}gt^2, \quad v^2 = 2gh\)</p>
+<div class="warn">In free fall problems, be consistent with sign convention. If down = positive, then \(g = +9.81\). If up = positive, then \(g = -9.81\).</div>
+
+<h3>Projectile Motion</h3>
+<p>A projectile has two independent motions simultaneously:</p>
+<table>
+<tr><th>Horizontal (x)</th><th>Vertical (y)</th></tr>
+<tr><td>\(a_x = 0\) (no force)</td><td>\(a_y = -g\) (gravity)</td></tr>
+<tr><td>\(v_x = v_0 \cos\alpha\) = constant</td><td>\(v_y = v_0 \sin\alpha - gt\)</td></tr>
+<tr><td>\(x = v_0 \cos\alpha \cdot t\)</td><td>\(y = v_0 \sin\alpha \cdot t - \tfrac{1}{2}gt^2\)</td></tr>
+</table>
+
+<div class="graph">
+<svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
+<rect width="480" height="240" fill="#101018" rx="8"/>
+<line x1="40" y1="200" x2="450" y2="200" stroke="#3a3a50" stroke-width="1.5"/>
+<line x1="40" y1="200" x2="40" y2="20" stroke="#3a3a50" stroke-width="1.5"/>
+<!-- parabola -->
+<path d="M50,195 Q130,10 250,50 Q370,90 440,195" stroke="#ffc640" stroke-width="2.5" fill="none"/>
+<!-- velocity arrows -->
+<line x1="50" y1="195" x2="90" y2="145" stroke="#4d8aff" stroke-width="2" marker-end="url(#arr)"/>
+<text x="92" y="158" fill="#4d8aff" font-family="IBM Plex Mono" font-size="9">v₀</text>
+<!-- v components -->
+<line x1="50" y1="195" x2="90" y2="195" stroke="#3dd6c8" stroke-width="1.5" stroke-dasharray="4,2"/>
+<text x="70" y="210" fill="#3dd6c8" font-family="IBM Plex Mono" font-size="8">v₀cosα</text>
+<line x1="50" y1="195" x2="50" y2="145" stroke="#ff5c5c" stroke-width="1.5" stroke-dasharray="4,2"/>
+<text x="18" y="170" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="8">v₀sinα</text>
+<!-- at top -->
+<line x1="200" y1="35" x2="240" y2="35" stroke="#4d8aff" stroke-width="2" marker-end="url(#arr)"/>
+<text x="210" y="28" fill="#4d8aff" font-family="IBM Plex Mono" font-size="9">vₓ only (vᵧ=0)</text>
+<!-- angle -->
+<path d="M50,195 Q60,195 65,190" stroke="#7a7a98" stroke-width="1" fill="none"/>
+<text x="68" y="192" fill="#7a7a98" font-family="IBM Plex Mono" font-size="9">α</text>
+<!-- labels -->
+<text x="240" y="220" fill="#7a7a98" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">Range</text>
+<line x1="190" y1="35" x2="190" y2="200" stroke="#7a7a98" stroke-width="0.8" stroke-dasharray="3,3"/>
+<text x="175" y="120" fill="#7a7a98" font-family="IBM Plex Mono" font-size="9">H max</text>
+<defs><marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4d8aff"/></marker></defs>
+</svg>
+<div class="graph-cap">Projectile motion: parabolic path, horizontal velocity constant, vertical velocity changes</div>
+</div>
+
+<div class="kp">At maximum height: \(v_y = 0\) but \(v_x \neq 0\). The projectile is NOT stationary at the top — it still has horizontal velocity.</div>
+<div class="kp">Time of flight is determined entirely by the vertical motion. The horizontal and vertical components are independent — they share only time.</div>
+
+<h3>Uniform Circular Motion</h3>
+<div class="f k">$$v = \frac{2\pi r}{T} = \omega r \qquad \omega = \frac{2\pi}{T} = 2\pi f \qquad f = \frac{1}{T}$$</div>
+<div class="f k">$$a_c = \frac{v^2}{r} = \omega^2 r \qquad F_c = \frac{mv^2}{r} = m\omega^2 r$$</div>
+<p>Centripetal acceleration always points <strong>toward the centre</strong>. Velocity is always <strong>tangential</strong>. They are perpendicular: \(\vec{v} \perp \vec{a}\).</p>
+<div class="warn">Centripetal force is NOT a new force — it's the name for whatever force provides the circular motion (gravity, tension, friction, normal force, etc.).</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Car on a Banked Curve</div>
+<p>A car rounds a circular bend of radius 50 m at 20 m/s. What is the centripetal acceleration? If the car mass is 1200 kg, what friction force is needed on a flat road?</p>
+<p><span class="st">Step 1:</span> \(a_c = v^2/r = 400/50 = 8\) m/s²</p>
+<p><span class="st">Step 2:</span> \(F = ma_c = 1200 \times 8 = 9600\) N — this friction force must act toward the centre of the curve.</p>
+</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Dropped from a Cliff</div>
+<p>A stone is dropped from a 80 m cliff. Find (a) time to hit the ground, (b) speed just before impact.</p>
+<p><span class="st">(a):</span> \(s = \frac{1}{2}gt^2 \Rightarrow 80 = \frac{1}{2}(9.81)t^2 \Rightarrow t = \sqrt{16.31} = 4.04\) s</p>
+<p><span class="st">(b):</span> \(v = gt = 9.81 \times 4.04 = 39.6\) m/s or \(v = \sqrt{2gs} = \sqrt{2(9.81)(80)} = 39.6\) m/s</p>
+</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Horizontal Projectile</div>
+<p>A ball rolls off a 1.25 m high table at 5 m/s horizontally. Find (a) time in air, (b) horizontal distance, (c) speed at impact.</p>
+<p><span class="st">(a):</span> Vertical: \(h = \frac{1}{2}gt^2 \Rightarrow 1.25 = \frac{1}{2}(9.81)t^2 \Rightarrow t = 0.505\) s</p>
+<p><span class="st">(b):</span> \(x = v_x t = 5 \times 0.505 = 2.53\) m</p>
+<p><span class="st">(c):</span> \(v_y = gt = 9.81 \times 0.505 = 4.95\) m/s. Speed = \(\sqrt{v_x^2 + v_y^2} = \sqrt{25 + 24.5} = 7.04\) m/s. Angle below horizontal: \(\theta = \arctan(4.95/5) = 44.7°\)</p>
+</div>
+
+<h3>Deriving SUVAT Equations (useful to understand, not just memorize)</h3>
+<p>Start from the definition of acceleration: \(a = (v-u)/t\), so \(v = u + at\). ← <strong>Equation 1</strong></p>
+<p>Average velocity (when \(a\) = const) = \((u+v)/2\). Then \(s = \text{avg vel} \times t = \frac{u+v}{2} \cdot t\). ← <strong>Equation 2</strong></p>
+<p>Substitute eq 1 into eq 2: \(s = \frac{u + (u+at)}{2} \cdot t = ut + \frac{1}{2}at^2\). ← <strong>Equation 3</strong></p>
+<p>From eq 1: \(t = (v-u)/a\). Sub into eq 2: \(s = \frac{u+v}{2} \cdot \frac{v-u}{a} = \frac{v^2 - u^2}{2a}\), so \(v^2 = u^2 + 2as\). ← <strong>Equation 4</strong></p>
+
+</div></div>
+
+<!-- ===================== 2. DYNAMICS ===================== -->
+<div class="sec c2 o" id="d">
+<div class="sec-h" onclick="this.parentElement.classList.toggle('o')">
+<span class="n">02</span><h2>Dynamics</h2><span class="tg">+</span>
+</div>
+<div class="sec-b">
+
+<h3>Newton's First Law (Inertia)</h3>
+<p>An object remains at rest or moves at constant velocity unless acted on by a <strong>resultant (net) external force</strong>.</p>
+<p>This means: if net force = 0, then acceleration = 0 (either stationary or constant velocity).</p>
+
+<h3>Newton's Second Law</h3>
+<div class="f k">$$F_{\text{net}} = ma$$</div>
+<p>The net force on an object equals its mass times its acceleration. Both \(F\) and \(a\) point in the same direction.</p>
+<p>Alternative (momentum) form: \(F = \frac{\Delta p}{\Delta t}\)</p>
+<p>1 newton = the force needed to accelerate 1 kg at 1 m/s².</p>
+
+<h3>Newton's Third Law</h3>
+<p>When body A exerts a force on body B, body B exerts an <strong>equal and opposite</strong> force on body A.</p>
+<div class="kp">Third-law pair properties: (1) equal magnitude, (2) opposite direction, (3) same type of force, (4) act on DIFFERENT objects. If both forces act on the same object, it's NOT a third-law pair.</div>
+
+<h3>Weight and Mass</h3>
+<div class="f">$$W = mg$$</div>
+<table>
+<tr><th>Mass (kg)</th><th>Weight (N)</th></tr>
+<tr><td>Scalar</td><td>Vector (downward)</td></tr>
+<tr><td>Property of matter itself</td><td>Force of gravity on the object</td></tr>
+<tr><td>Same everywhere</td><td>Depends on \(g\) (location)</td></tr>
+<tr><td>Measured with balance</td><td>Measured with spring balance (dynamometer)</td></tr>
+</table>
+
+<h3>Free Body Diagrams</h3>
+<p>A free body diagram shows ALL forces acting on a SINGLE object. Each force is drawn as an arrow from the object's centre of mass.</p>
+<table>
+<tr><th>Force</th><th>Symbol</th><th>Direction</th></tr>
+<tr><td>Weight</td><td>\(W = mg\)</td><td>Vertically down from centre of gravity</td></tr>
+<tr><td>Normal reaction</td><td>\(N\) or \(R\)</td><td>Perpendicular to contact surface, away from surface</td></tr>
+<tr><td>Tension</td><td>\(T\)</td><td>Along the string/rope, pulling away from object</td></tr>
+<tr><td>Friction</td><td>\(f\)</td><td>Along surface, opposing motion or tendency to move</td></tr>
+<tr><td>Air resistance / Drag</td><td>\(D\)</td><td>Opposing velocity direction</td></tr>
+<tr><td>Applied force</td><td>\(F\)</td><td>In direction of push/pull</td></tr>
+</table>
+
+<h3>Resolving Forces on an Inclined Plane</h3>
+<div class="graph">
+<svg viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+<rect width="420" height="260" fill="#101018" rx="8"/>
+<!-- slope -->
+<line x1="40" y1="220" x2="350" y2="220" stroke="#3a3a50" stroke-width="1.5"/>
+<line x1="40" y1="220" x2="300" y2="80" stroke="#5a5a70" stroke-width="2"/>
+<line x1="40" y1="220" x2="350" y2="220" stroke="#5a5a70" stroke-width="2"/>
+<!-- angle -->
+<path d="M80,220 Q85,215 82,208" fill="none" stroke="#7a7a98" stroke-width="1"/>
+<text x="92" y="215" fill="#7a7a98" font-family="IBM Plex Mono" font-size="11">θ</text>
+<!-- block -->
+<rect x="155" y="120" width="40" height="30" fill="rgba(77,138,255,0.3)" stroke="#4d8aff" stroke-width="1.5" transform="rotate(-28,175,135)"/>
+<!-- Weight arrow down -->
+<line x1="175" y1="140" x2="175" y2="210" stroke="#ff5c5c" stroke-width="2"/>
+<text x="182" y="206" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="10">mg</text>
+<!-- mg sin theta along slope -->
+<line x1="175" y1="140" x2="140" y2="180" stroke="#ffc640" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="108" y="178" fill="#ffc640" font-family="IBM Plex Mono" font-size="9">mg sinθ</text>
+<!-- mg cos theta perp to slope -->
+<line x1="175" y1="140" x2="210" y2="180" stroke="#3dd6c8" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="214" y="175" fill="#3dd6c8" font-family="IBM Plex Mono" font-size="9">mg cosθ</text>
+<!-- Normal -->
+<line x1="175" y1="130" x2="145" y2="76" stroke="#b06cff" stroke-width="2"/>
+<text x="120" y="78" fill="#b06cff" font-family="IBM Plex Mono" font-size="10">N</text>
+<!-- friction -->
+<line x1="168" y1="130" x2="198" y2="83" stroke="#ff8a3a" stroke-width="2"/>
+<text x="200" y="78" fill="#ff8a3a" font-family="IBM Plex Mono" font-size="10">friction</text>
+</svg>
+<div class="graph-cap">Forces on a block on an inclined plane</div>
+</div>
+
+<p>Along the slope: \(mg\sin\theta\) (pulls object down the slope).</p>
+<p>Perpendicular to slope: \(mg\cos\theta\) (pushes into the surface).</p>
+<p>Normal force: \(N = mg\cos\theta\) (balances the perpendicular component).</p>
+<p>If no friction: \(a = g\sin\theta\) down the slope.</p>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Inclined Plane with Friction</div>
+<p>A 4 kg block sits on a 30° slope. Friction coefficient \(\mu = 0.3\). Does it slide? If so, what's the acceleration?</p>
+<p><span class="st">Step 1:</span> Force down slope: \(mg\sin30° = 4(9.81)(0.5) = 19.62\) N</p>
+<p><span class="st">Step 2:</span> Normal: \(N = mg\cos30° = 4(9.81)(0.866) = 33.98\) N</p>
+<p><span class="st">Step 3:</span> Max static friction: \(f = \mu N = 0.3 \times 33.98 = 10.19\) N</p>
+<p><span class="st">Step 4:</span> Since 19.62 > 10.19, the block slides.</p>
+<p><span class="st">Step 5:</span> Net force = \(19.62 - 10.19 = 9.43\) N. \(a = 9.43 / 4 = 2.36\) m/s²</p>
+</div>
+
+<h3>Connected Bodies (Atwood Machine / Pulley Systems)</h3>
+<p>For two masses \(m_1\) and \(m_2\) connected over a frictionless pulley (\(m_1 > m_2\)):</p>
+<div class="f">$$a = \frac{(m_1 - m_2)g}{m_1 + m_2} \qquad T = \frac{2m_1 m_2 g}{m_1 + m_2}$$</div>
+<div class="tip">The trick with any connected system: write F=ma for each object separately, then combine (add or substitute) to eliminate T and find a.</div>
+
+<h3>Dynamometer (Spring Balance) Problems</h3>
+<p>A dynamometer reads the <strong>tension</strong> in the string attached to its hook.</p>
+<p>For a mass hanging in an accelerating system:</p>
+<div class="f k">$$T = m(g + a) \quad \text{(accel. up)} \qquad T = m(g - a) \quad \text{(accel. down)}$$</div>
+<div class="warn">If \(a = g\) (free fall), the dynamometer reads ZERO — this is weightlessness.</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Horizontal Dynamometer</div>
+<p>A dynamometer is attached to a 5 kg block on a frictionless surface. The other end is pulled with a force of 40 N. What does the dynamometer read?</p>
+<p><span class="st">Step 1:</span> The block accelerates: \(a = F/m = 40/5 = 8\) m/s²</p>
+<p><span class="st">Step 2:</span> The dynamometer reads the net force accelerating the block: <strong>40 N</strong>.</p>
+<p>But if the dynamometer is between two blocks (5 kg and 3 kg) pulled by 40 N:</p>
+<p>\(a = 40/(5+3) = 5\) m/s². Dynamometer reads the force needed to accelerate the 5 kg block: \(T = 5 \times 5 = 25\) N.</p>
+</div>
+
+<h3>Terminal Velocity</h3>
+<p>When drag equals weight: \(F_{\text{net}} = 0\), \(a = 0\), velocity becomes constant.</p>
+<p>For a falling object: at terminal velocity, \(mg = F_{\text{drag}}\).</p>
+
+<h3>Friction in Detail</h3>
+<p>Static friction: prevents an object from starting to move. Can vary from 0 up to a maximum value \(f_s = \mu_s N\).</p>
+<p>Kinetic (dynamic) friction: acts on a moving object. \(f_k = \mu_k N\). Usually \(\mu_k < \mu_s\).</p>
+<p>\(N\) = normal reaction force (perpendicular to surface). On a flat surface: \(N = mg\). On a slope: \(N = mg\cos\theta\).</p>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Pulling at an Angle</div>
+<p>A 10 kg box on a floor (\(\mu_k = 0.4\)) is pulled by a rope at 30° above horizontal with force 80 N. Find acceleration.</p>
+<p><span class="st">Step 1:</span> Vertical: \(N + F\sin30° = mg \Rightarrow N = 98.1 - 40 = 58.1\) N</p>
+<p><span class="st">Step 2:</span> Friction: \(f = \mu N = 0.4 \times 58.1 = 23.24\) N</p>
+<p><span class="st">Step 3:</span> Horizontal: \(F\cos30° - f = ma \Rightarrow 69.28 - 23.24 = 10a\)</p>
+<p>\(a = 46.04/10 = 4.60\) m/s²</p>
+<p><span class="st">Note:</span> Pulling at an angle REDUCES the normal force and thus friction. That's why pulling upward at an angle can be more effective than pushing horizontally.</p>
+</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Elevator with Dynamometer (Complete Set)</div>
+<p>A 8 kg mass hangs from a spring balance inside an elevator. Find the reading when:</p>
+<p><span class="st">(a) At rest or constant velocity:</span> \(T = mg = 8 \times 9.81 = 78.5\) N</p>
+<p><span class="st">(b) Accelerating upward at 3 m/s²:</span> \(T = m(g+a) = 8(9.81+3) = 102.5\) N (feels heavier)</p>
+<p><span class="st">(c) Accelerating downward at 3 m/s²:</span> \(T = m(g-a) = 8(9.81-3) = 54.5\) N (feels lighter)</p>
+<p><span class="st">(d) Cable breaks (free fall, \(a = g\)):</span> \(T = m(g-g) = 0\) N (weightless!)</p>
+<p><span class="st">(e) Decelerating while going up (= accel. downward):</span> Same as (c): 54.5 N</p>
+<p><span class="st">(f) Decelerating while going down (= accel. upward):</span> Same as (b): 102.5 N</p>
+</div>
+
+<div class="kp">"Accelerating upward" and "decelerating while going down" both give the same dynamometer reading, because both have upward acceleration. Likewise for the opposite case.</div>
+
+</div></div>
+
+<!-- ===================== 3. STATICS ===================== -->
+<div class="sec c3 o" id="st">
+<div class="sec-h" onclick="this.parentElement.classList.toggle('o')">
+<span class="n">03</span><h2>Statics</h2><span class="tg">+</span>
+</div>
+<div class="sec-b">
+
+<h3>Conditions for Equilibrium</h3>
+<div class="kp">An object is in equilibrium when BOTH conditions are met:
+<br>1. Resultant force = 0 → \(\sum F_x = 0\) and \(\sum F_y = 0\) (no translational acceleration)
+<br>2. Resultant moment about any point = 0 → \(\sum M = 0\) (no rotational acceleration)</div>
+
+<h3>Moment of a Force</h3>
+<div class="f k">$$\text{Moment} = F \times d_\perp$$</div>
+<p>where \(d_\perp\) = perpendicular distance from the pivot to the <strong>line of action</strong> of the force.</p>
+<p>If force acts at angle \(\theta\) to the arm of length \(d\):</p>
+<div class="f">$$\text{Moment} = Fd\sin\theta$$</div>
+<p>Unit: N·m. A moment can be clockwise (CW) or anticlockwise (ACW).</p>
+<div class="warn">Any force whose line of action passes through the pivot has ZERO moment about that pivot (because \(d_\perp = 0\)).</div>
+
+<h3>Principle of Moments</h3>
+<div class="f k">$$\sum M_{\text{clockwise}} = \sum M_{\text{anticlockwise}} \quad \text{(at any point, for equilibrium)}$$</div>
+
+<div class="tip">Choose your pivot at a point where an unknown force acts — that force then has zero moment and disappears from the equation, making it easier to solve.</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Two Supports</div>
+<p>A uniform plank (weight 300 N, length 5 m) rests on two supports at points A (0.5 m from left end) and B (1 m from right end = 4 m from left end). A person (weight 700 N) stands at 1.5 m from the left end. Find \(R_A\) and \(R_B\).</p>
+<p><span class="st">Step 1:</span> Plank weight acts at centre = 2.5 m from left end.</p>
+<p><span class="st">Step 2:</span> Take moments about A (at 0.5 m):</p>
+<p>\(R_B \times (4 - 0.5) = 700 \times (1.5 - 0.5) + 300 \times (2.5 - 0.5)\)</p>
+<p>\(3.5 R_B = 700 + 600 = 1300\)</p>
+<p>\(R_B = 371.4\) N</p>
+<p><span class="st">Step 3:</span> Vertical equilibrium: \(R_A + R_B = 700 + 300 = 1000\)</p>
+<p>\(R_A = 1000 - 371.4 = 628.6\) N</p>
+</div>
+
+<h3>Torque of a Couple</h3>
+<p>A couple = two equal, opposite, parallel forces separated by distance \(d\).</p>
+<div class="f k">$$\tau = F \times d$$</div>
+<p>where \(d\) = perpendicular distance between the two forces.</p>
+<p>A couple produces pure rotation — no net force, so no translational motion.</p>
+<p>The torque of a couple is the same about ANY point (unlike a single force's moment).</p>
+
+<h3>Centre of Gravity</h3>
+<p>The point where the entire weight of the object appears to act. For a uniform body, it's at the geometric centre.</p>
+<p>An object is stable when its centre of gravity is above its base. It topples when the vertical line through the centre of gravity falls outside the base.</p>
+
+<h3>Triangle of Forces</h3>
+<p>If three forces acting on a body are in equilibrium, they can be represented as a closed triangle (head-to-tail). If the triangle closes, the forces are balanced.</p>
+<div class="tip">For three forces in equilibrium at a point, you can use Lami's theorem: \(\frac{F_1}{\sin\alpha_1} = \frac{F_2}{\sin\alpha_2} = \frac{F_3}{\sin\alpha_3}\) where each angle is OPPOSITE to its corresponding force.</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Ladder Against a Wall</div>
+<p>A uniform ladder of weight 400 N and length 5 m leans against a smooth (frictionless) wall at 60° to the ground. Find the forces.</p>
+<p><span class="st">Forces:</span> Weight W = 400 N at centre (2.5 m from bottom). Normal from wall \(R_W\) (horizontal, at top). Normal from ground \(R_G\) (vertical). Friction at ground \(f\) (horizontal, toward wall).</p>
+<p><span class="st">Moments about base:</span> \(R_W \times 5\sin60° = 400 \times 2.5\cos60°\)</p>
+<p>\(R_W \times 4.33 = 400 \times 1.25 = 500\)</p>
+<p>\(R_W = 115.5\) N</p>
+<p><span class="st">Horizontal:</span> \(f = R_W = 115.5\) N</p>
+<p><span class="st">Vertical:</span> \(R_G = W = 400\) N</p>
+</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Torque of a Steering Wheel</div>
+<p>Two forces of 15 N act on opposite sides of a steering wheel, 0.4 m apart.</p>
+<p>Torque = \(15 \times 0.4 = 6.0\) N·m</p>
+<p>Or equivalently: \((15 \times 0.2) + (15 \times 0.2) = 6.0\) N·m (sum of moments about centre).</p>
+</div>
+
+</div></div>
+
+<!-- ===================== 4. CONSERVATION LAWS ===================== -->
+<div class="sec c4 o" id="c">
+<div class="sec-h" onclick="this.parentElement.classList.toggle('o')">
+<span class="n">04</span><h2>Conservation Laws</h2><span class="tg">+</span>
+</div>
+<div class="sec-b">
+
+<h3>Linear Momentum</h3>
+<div class="f k">$$p = mv$$</div>
+<p>Vector quantity (same direction as velocity). Unit: kg·m/s or N·s.</p>
+
+<h3>Impulse</h3>
+<div class="f k">$$J = F\Delta t = \Delta p = mv - mu$$</div>
+<p>Impulse = area under F-t graph = change in momentum.</p>
+<div class="tip">In collisions, if impact time increases (e.g. crumple zones, airbags), the average force decreases for the same impulse.</div>
+
+<h3>Conservation of Linear Momentum</h3>
+<div class="f k">$$m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2$$</div>
+<p>Total momentum is conserved in ALL collisions (elastic or inelastic), provided no external forces act.</p>
+
+<h3>Types of Collisions</h3>
+<table>
+<tr><th></th><th>Perfectly Elastic</th><th>Inelastic</th><th>Perfectly Inelastic</th></tr>
+<tr><td>Momentum</td><td>Conserved ✓</td><td>Conserved ✓</td><td>Conserved ✓</td></tr>
+<tr><td>Kinetic Energy</td><td>Conserved ✓</td><td>NOT conserved</td><td>Maximum KE lost</td></tr>
+<tr><td>What happens</td><td>Objects bounce apart</td><td>Some KE → heat/sound</td><td>Objects stick together</td></tr>
+<tr><td>Test</td><td>Relative approach speed = relative separation speed</td><td>—</td><td>\(v_1 = v_2\)</td></tr>
+</table>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Perfectly Inelastic</div>
+<p>A 2 kg block moving at 6 m/s collides with and sticks to a stationary 4 kg block. Find the final velocity and KE lost.</p>
+<p><span class="st">Step 1:</span> \(2(6) + 4(0) = (2+4)v \Rightarrow v = 12/6 = 2\) m/s</p>
+<p><span class="st">Step 2:</span> KE before = \(\frac{1}{2}(2)(36) = 36\) J</p>
+<p><span class="st">Step 3:</span> KE after = \(\frac{1}{2}(6)(4) = 12\) J</p>
+<p><span class="st">Step 4:</span> KE lost = \(36 - 12 = 24\) J (converted to heat/sound/deformation)</p>
+</div>
+
+<h3>Work</h3>
+<div class="f k">$$W = Fs\cos\theta$$</div>
+<p>Work = component of force in the direction of displacement × displacement. Unit: J.</p>
+<p>If \(\theta = 0°\): \(W = Fs\). If \(\theta = 90°\): \(W = 0\) (force perpendicular to motion does no work). If \(\theta = 180°\): \(W = -Fs\) (force opposes motion).</p>
+
+<h3>Kinetic Energy and Potential Energy</h3>
+<div class="f k">$$E_k = \frac{1}{2}mv^2 \qquad E_p = mgh$$</div>
+
+<h3>Work-Energy Theorem</h3>
+<div class="f">$$W_{\text{net}} = \Delta E_k = \frac{1}{2}mv^2 - \frac{1}{2}mu^2$$</div>
+<p>The net work done on an object equals its change in kinetic energy.</p>
+
+<h3>Conservation of Energy</h3>
+<p>Energy cannot be created or destroyed, only transformed. In a closed system with no friction:</p>
+<div class="f">$$mgh = \frac{1}{2}mv^2 \quad \Rightarrow \quad v = \sqrt{2gh}$$</div>
+<p>This is the speed of an object falling height \(h\) from rest (regardless of path if no friction).</p>
+
+<h3>Power</h3>
+<div class="f">$$P = \frac{W}{t} = \frac{Fs}{t} = Fv$$</div>
+<p>Unit: watt (W). 1 W = 1 J/s.</p>
+<div class="kp">\(P = Fv\) is especially useful for vehicles moving at constant speed, where driving force = resistive force.</div>
+
+<h3>Efficiency</h3>
+<div class="f">$$\eta = \frac{\text{useful output energy}}{\text{total input energy}} \times 100\% = \frac{P_{\text{out}}}{P_{\text{in}}} \times 100\%$$</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Energy Conservation on a Slope</div>
+<p>A 5 kg block slides from rest down a 3 m long frictionless slope at 30°. Find its speed at the bottom.</p>
+<p><span class="st">Height:</span> \(h = 3\sin30° = 1.5\) m</p>
+<p><span class="st">Energy conservation:</span> \(mgh = \frac{1}{2}mv^2 \Rightarrow v = \sqrt{2gh} = \sqrt{2(9.81)(1.5)} = 5.42\) m/s</p>
+<p><span class="st">Note:</span> Mass cancels! Same speed regardless of mass on a frictionless slope.</p>
+</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Power of Car at Constant Speed</div>
+<p>A car travels at constant speed 30 m/s against total resistive force of 800 N. Find the engine power.</p>
+<p>At constant speed, driving force = resistive force = 800 N.</p>
+<p>\(P = Fv = 800 \times 30 = 24000\) W = 24 kW</p>
+</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example — 2D Collision</div>
+<p>A 3 kg ball moving at 4 m/s east hits a stationary 3 kg ball. After collision, the first ball moves at 2 m/s at 30° north of east. Find the velocity of the second ball.</p>
+<p><span class="st">x-momentum:</span> \(3(4) = 3(2\cos30°) + 3v_{2x}\)</p>
+<p>\(12 = 5.196 + 3v_{2x} \Rightarrow v_{2x} = 2.268\) m/s</p>
+<p><span class="st">y-momentum:</span> \(0 = 3(2\sin30°) + 3v_{2y}\)</p>
+<p>\(0 = 3 + 3v_{2y} \Rightarrow v_{2y} = -1\) m/s (southward)</p>
+<p><span class="st">Speed:</span> \(v_2 = \sqrt{2.268^2 + 1^2} = 2.48\) m/s at angle \(\theta = \arctan(1/2.268) = 23.8°\) south of east.</p>
+</div>
+
+</div></div>
+
+<!-- ===================== 5. SHM ===================== -->
+<div class="sec c5 o" id="shm">
+<div class="sec-h" onclick="this.parentElement.classList.toggle('o')">
+<span class="n">05</span><h2>Oscillations (SHM)</h2><span class="tg">+</span>
+</div>
+<div class="sec-b">
+
+<h3>Definition of SHM</h3>
+<p>Simple harmonic motion is oscillation where the acceleration is:</p>
+<p>(1) proportional to displacement from equilibrium, and</p>
+<p>(2) always directed towards the equilibrium position.</p>
+<div class="f k">$$a = -\omega^2 x$$</div>
+<p>The negative sign means acceleration opposes displacement (restoring force).</p>
+
+<h3>SHM Equations</h3>
+<div class="f k">$$x = A\sin(\omega t) \qquad \text{or} \qquad x = A\cos(\omega t)$$</div>
+<p>Use sin if starting from equilibrium (\(x=0\) at \(t=0\)). Use cos if starting from maximum displacement (\(x=A\) at \(t=0\)).</p>
+<div class="f k">$$v = A\omega\cos(\omega t) \qquad v_{\max} = A\omega$$</div>
+<div class="f k">$$a = -A\omega^2\sin(\omega t) \qquad a_{\max} = A\omega^2$$</div>
+
+<h4>Velocity as function of displacement:</h4>
+<div class="f k">$$v = \pm\omega\sqrt{A^2 - x^2}$$</div>
+<div class="kp">At \(x = 0\): \(v = \pm A\omega\) (max speed). At \(x = \pm A\): \(v = 0\) (momentarily at rest).</div>
+<div class="kp">At \(x = 0\): \(a = 0\) (no restoring force). At \(x = \pm A\): \(a = \mp A\omega^2\) (max acceleration).</div>
+
+<h3>Graphs of SHM</h3>
+<div class="graph">
+<svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg">
+<rect width="560" height="420" fill="#101018" rx="8"/>
+<!-- x-t graph -->
+<text x="30" y="25" fill="#b06cff" font-family="IBM Plex Mono" font-size="11" font-weight="600">x vs t</text>
+<line x1="50" y1="75" x2="520" y2="75" stroke="#2a2a3d" stroke-width="1"/>
+<line x1="50" y1="30" x2="50" y2="120" stroke="#2a2a3d" stroke-width="1"/>
+<text x="42" y="35" fill="#7a7a98" font-family="IBM Plex Mono" font-size="8">+A</text>
+<text x="42" y="122" fill="#7a7a98" font-family="IBM Plex Mono" font-size="8">-A</text>
+<path d="M50,75 Q95,30 140,75 Q185,120 230,75 Q275,30 320,75 Q365,120 410,75 Q455,30 500,75" stroke="#b06cff" stroke-width="2" fill="none"/>
+<!-- v-t graph -->
+<text x="30" y="155" fill="#3dd6c8" font-family="IBM Plex Mono" font-size="11" font-weight="600">v vs t</text>
+<line x1="50" y1="205" x2="520" y2="205" stroke="#2a2a3d" stroke-width="1"/>
+<line x1="50" y1="160" x2="50" y2="250" stroke="#2a2a3d" stroke-width="1"/>
+<text x="30" y="165" fill="#7a7a98" font-family="IBM Plex Mono" font-size="8">+Aω</text>
+<path d="M50,160 Q95,205 140,250 Q185,205 230,160 Q275,205 320,250 Q365,205 410,160 Q455,205 500,250" stroke="#3dd6c8" stroke-width="2" fill="none"/>
+<!-- a-t graph -->
+<text x="30" y="285" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="11" font-weight="600">a vs t</text>
+<line x1="50" y1="335" x2="520" y2="335" stroke="#2a2a3d" stroke-width="1"/>
+<line x1="50" y1="290" x2="50" y2="380" stroke="#2a2a3d" stroke-width="1"/>
+<path d="M50,335 Q95,380 140,335 Q185,290 230,335 Q275,380 320,335 Q365,290 410,335 Q455,380 500,335" stroke="#ff5c5c" stroke-width="2" fill="none"/>
+<text x="30" y="295" fill="#7a7a98" font-family="IBM Plex Mono" font-size="8">+Aω²</text>
+<!-- phase labels -->
+<text x="280" y="410" fill="#7a7a98" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">v leads x by π/2 (quarter cycle). a is in antiphase with x.</text>
+</svg>
+<div class="graph-cap">SHM: x, v, a vs time. Velocity leads displacement by 90°. Acceleration is in antiphase (180°) with displacement.</div>
+</div>
+
+<h3>a-x Graph (THE SHM TEST)</h3>
+<div class="graph">
+<svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
+<rect width="360" height="260" fill="#101018" rx="8"/>
+<line x1="180" y1="20" x2="180" y2="240" stroke="#2a2a3d" stroke-width="1"/>
+<line x1="30" y1="130" x2="330" y2="130" stroke="#2a2a3d" stroke-width="1"/>
+<text x="335" y="126" fill="#7a7a98" font-family="IBM Plex Mono" font-size="10">x</text>
+<text x="185" y="18" fill="#7a7a98" font-family="IBM Plex Mono" font-size="10">a</text>
+<!-- line with negative gradient -->
+<line x1="60" y1="40" x2="300" y2="220" stroke="#ffc640" stroke-width="2.5"/>
+<text x="310" y="215" fill="#ffc640" font-family="IBM Plex Mono" font-size="9">-A</text>
+<text x="42" y="45" fill="#ffc640" font-family="IBM Plex Mono" font-size="9">+A</text>
+<!-- gradient label -->
+<text x="240" y="85" fill="#ffc640" font-family="IBM Plex Mono" font-size="10">gradient = -ω²</text>
+</svg>
+<div class="graph-cap">a vs x graph for SHM: straight line through origin with negative gradient = -ω²</div>
+</div>
+<div class="kp">If the a-x graph is a straight line through the origin with a negative slope, the motion IS SHM. The magnitude of the gradient equals ω².</div>
+
+<h3>Period Formulas</h3>
+<h4>Mass-Spring System</h4>
+<div class="f k">$$T = 2\pi\sqrt{\frac{m}{k}} \qquad \omega^2 = \frac{k}{m}$$</div>
+<p>Derivation: \(F = -kx = ma\), so \(a = -\frac{k}{m}x\). Comparing with \(a = -\omega^2 x\) gives \(\omega^2 = k/m\).</p>
+<div class="kp">Period is independent of amplitude AND independent of gravity. A mass-spring system has the same period on Earth and on the Moon.</div>
+
+<h4>Simple Pendulum</h4>
+<div class="f k">$$T = 2\pi\sqrt{\frac{l}{g}} \qquad \omega^2 = \frac{g}{l}$$</div>
+<p>Valid for small angles only. Period is independent of mass and amplitude (for small oscillations).</p>
+<div class="kp">To find \(g\) experimentally: plot \(T^2\) vs \(l\). The gradient = \(\frac{4\pi^2}{g}\), so \(g = \frac{4\pi^2}{\text{gradient}}\).</div>
+
+<h3>Energy in SHM</h3>
+<div class="f">$$E_{\text{total}} = \frac{1}{2}kA^2 = \frac{1}{2}m\omega^2 A^2 = \text{constant}$$</div>
+<p>At equilibrium (\(x=0\)): all energy is KE, PE = 0.</p>
+<p>At extremes (\(x = \pm A\)): all energy is PE, KE = 0.</p>
+
+<div class="graph">
+<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="220" fill="#101018" rx="8"/>
+<line x1="50" y1="190" x2="350" y2="190" stroke="#2a2a3d" stroke-width="1"/>
+<line x1="200" y1="190" x2="200" y2="20" stroke="#2a2a3d" stroke-width="1"/>
+<text x="355" y="195" fill="#7a7a98" font-family="IBM Plex Mono" font-size="9">x</text>
+<text x="204" y="18" fill="#7a7a98" font-family="IBM Plex Mono" font-size="9">E</text>
+<text x="60" y="200" fill="#7a7a98" font-family="IBM Plex Mono" font-size="8">-A</text>
+<text x="330" y="200" fill="#7a7a98" font-family="IBM Plex Mono" font-size="8">+A</text>
+<!-- Total E horizontal -->
+<line x1="70" y1="40" x2="330" y2="40" stroke="#7a7a98" stroke-width="1.5" stroke-dasharray="6,3"/>
+<text x="340" y="44" fill="#7a7a98" font-family="IBM Plex Mono" font-size="9">E total</text>
+<!-- KE parabola (inverted) -->
+<path d="M70,190 Q120,40 200,40 Q280,40 330,190" stroke="#4d8aff" stroke-width="2" fill="none"/>
+<text x="200" y="58" fill="#4d8aff" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">KE</text>
+<!-- PE parabola (upward) -->
+<path d="M70,40 Q120,190 200,190 Q280,190 330,40" stroke="#ff5c5c" stroke-width="2" fill="none"/>
+<text x="200" y="180" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">PE</text>
+</svg>
+<div class="graph-cap">Energy vs displacement: KE max at centre, PE max at extremes. Total is constant.</div>
+</div>
+
+<h3>Damping</h3>
+<table>
+<tr><th>Type</th><th>What happens</th><th>Example</th></tr>
+<tr><td>Light (underdamping)</td><td>Amplitude decays exponentially, still oscillates</td><td>Pendulum in air</td></tr>
+<tr><td>Critical</td><td>Returns to equilibrium in shortest time, no oscillation</td><td>Car shock absorbers</td></tr>
+<tr><td>Heavy (overdamping)</td><td>Returns very slowly, no oscillation</td><td>Door closer mechanism</td></tr>
+</table>
+
+<h3>Forced Oscillations and Resonance</h3>
+<p><strong>Natural frequency</strong> \(f_0\): frequency at which a system oscillates freely.</p>
+<p><strong>Forced oscillation</strong>: driven by an external periodic force at frequency \(f\).</p>
+<p><strong>Resonance</strong>: when \(f = f_0\), amplitude reaches maximum. Maximum energy transfer occurs.</p>
+<p>Effects of damping on resonance: reduces peak amplitude, broadens the curve, shifts peak slightly below \(f_0\).</p>
+
+<div class="graph">
+<svg viewBox="0 0 440 240" xmlns="http://www.w3.org/2000/svg">
+<rect width="440" height="240" fill="#101018" rx="8"/>
+<line x1="60" y1="210" x2="400" y2="210" stroke="#2a2a3d" stroke-width="1"/>
+<line x1="60" y1="210" x2="60" y2="20" stroke="#2a2a3d" stroke-width="1"/>
+<text x="230" y="235" fill="#7a7a98" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">driving frequency f</text>
+<text x="20" y="115" fill="#7a7a98" font-family="IBM Plex Mono" font-size="10" text-anchor="middle" transform="rotate(-90,20,115)">amplitude</text>
+<!-- no damping - tall sharp peak -->
+<path d="M80,200 Q140,195 180,180 Q210,100 230,35 Q250,100 260,170 Q300,198 380,205" stroke="#ffc640" stroke-width="2" fill="none"/>
+<text x="245" y="30" fill="#ffc640" font-family="IBM Plex Mono" font-size="9">light damping</text>
+<!-- moderate damping -->
+<path d="M80,200 Q140,192 180,175 Q210,130 225,90 Q240,130 260,168 Q300,195 380,203" stroke="#b06cff" stroke-width="2" fill="none"/>
+<text x="260" y="85" fill="#b06cff" font-family="IBM Plex Mono" font-size="9">moderate</text>
+<!-- heavy damping - broad, low peak -->
+<path d="M80,198 Q140,190 180,172 Q210,155 222,140 Q234,155 260,170 Q300,190 380,200" stroke="#ff5c5c" stroke-width="2" fill="none"/>
+<text x="280" y="140" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="9">heavy</text>
+<!-- f0 line -->
+<line x1="230" y1="210" x2="230" y2="25" stroke="#7a7a98" stroke-width="0.8" stroke-dasharray="3,3"/>
+<text x="233" y="220" fill="#7a7a98" font-family="IBM Plex Mono" font-size="9">f₀</text>
+</svg>
+<div class="graph-cap">Resonance curves: more damping → lower, broader peak</div>
+</div>
+
+<h3>Velocity-Displacement Graph for SHM</h3>
+<div class="graph">
+<svg viewBox="0 0 360 260" xmlns="http://www.w3.org/2000/svg">
+<rect width="360" height="260" fill="#101018" rx="8"/>
+<line x1="180" y1="20" x2="180" y2="240" stroke="#2a2a3d" stroke-width="1"/>
+<line x1="30" y1="130" x2="330" y2="130" stroke="#2a2a3d" stroke-width="1"/>
+<text x="335" y="126" fill="#7a7a98" font-family="IBM Plex Mono" font-size="10">x</text>
+<text x="185" y="18" fill="#7a7a98" font-family="IBM Plex Mono" font-size="10">v</text>
+<!-- ellipse -->
+<ellipse cx="180" cy="130" rx="120" ry="80" fill="none" stroke="#3dd6c8" stroke-width="2"/>
+<text x="60" y="126" fill="#7a7a98" font-family="IBM Plex Mono" font-size="9">-A</text>
+<text x="302" y="126" fill="#7a7a98" font-family="IBM Plex Mono" font-size="9">+A</text>
+<text x="185" y="48" fill="#7a7a98" font-family="IBM Plex Mono" font-size="9">+Aω</text>
+<text x="185" y="218" fill="#7a7a98" font-family="IBM Plex Mono" font-size="9">-Aω</text>
+<text x="60" y="245" fill="#7a7a98" font-family="IBM Plex Mono" font-size="9">v = ±ω√(A²-x²)</text>
+</svg>
+<div class="graph-cap">v-x graph for SHM is an ellipse</div>
+</div>
+
+<h3>Practical Details — How to Determine SHM Properties</h3>
+<p>To verify SHM experimentally: measure \(a\) and \(x\) simultaneously, plot \(a\) vs \(x\). If it's a straight line through the origin with negative gradient → SHM confirmed.</p>
+<p>To find \(g\) using a pendulum: measure \(T\) for different \(l\), plot \(T^2\) vs \(l\). Gradient = \(4\pi^2/g\).</p>
+<p>To find spring constant: measure \(T\) for different masses on a spring, plot \(T^2\) vs \(m\). Gradient = \(4\pi^2/k\).</p>
+
+<div class="ex">
+<div class="ex-t">Worked Example — SHM Calculation</div>
+<p>A 0.2 kg mass on a spring (\(k = 50\) N/m) is displaced 4 cm and released. Find: T, \(v_{\max}\), \(a_{\max}\), total energy.</p>
+<p><span class="st">\(\omega\):</span> \(\omega = \sqrt{k/m} = \sqrt{50/0.2} = \sqrt{250} = 15.81\) rad/s</p>
+<p><span class="st">T:</span> \(T = 2\pi/\omega = 2\pi/15.81 = 0.397\) s</p>
+<p><span class="st">\(v_{\max}\):</span> \(A\omega = 0.04 \times 15.81 = 0.632\) m/s</p>
+<p><span class="st">\(a_{\max}\):</span> \(A\omega^2 = 0.04 \times 250 = 10\) m/s²</p>
+<p><span class="st">Energy:</span> \(\frac{1}{2}kA^2 = \frac{1}{2}(50)(0.04)^2 = 0.04\) J</p>
+</div>
+
+</div></div>
+
+<!-- ===================== 6. FLUIDS ===================== -->
+<div class="sec c6 o" id="fl">
+<div class="sec-h" onclick="this.parentElement.classList.toggle('o')">
+<span class="n">06</span><h2>Fluid Dynamics & Kinematics</h2><span class="tg">+</span>
+</div>
+<div class="sec-b">
+
+<h3>Density and Pressure</h3>
+<div class="f">$$\rho = \frac{m}{V} \qquad p = \frac{F}{A} \qquad p = \rho g h$$</div>
+<p>Pressure at depth \(h\) in a fluid. All points at the same depth have the same pressure. Pressure acts equally in all directions at a point (Pascal's principle).</p>
+
+<h3>Types of Flow</h3>
+<table>
+<tr><th>Streamline (steady)</th><th>Laminar</th><th>Turbulent</th></tr>
+<tr><td>Every particle at a point follows the same path at same speed</td><td>Fluid flows in parallel layers (special case of steady)</td><td>Speed/direction vary randomly at a point</td></tr>
+</table>
+
+<h3>Viscosity</h3>
+<p>Viscosity (η) = a fluid's internal friction / resistance to flow. Unit: Pa·s.</p>
+<p>Most liquids get LESS viscous when heated (molecules move faster, intermolecular bonds weaken).</p>
+
+<h3>Reynolds Number</h3>
+<div class="f">$$Re = \frac{\rho v D}{\eta}$$</div>
+<p>\(Re < 2000\) → laminar. \(Re > 3000\text{–}5000\) → turbulent. Between = transitional.</p>
+
+<h3>Equation of Continuity</h3>
+<div class="f k">$$A_1 v_1 = A_2 v_2$$</div>
+<p>For incompressible fluid in steady flow. The product \(Av\) = volume flow rate = constant.</p>
+<div class="kp">Where the pipe narrows (\(A\) decreases), the fluid speeds up (\(v\) increases). Like putting your thumb over a garden hose.</div>
+
+<h3>Bernoulli's Equation</h3>
+<div class="f k">$$p + \frac{1}{2}\rho v^2 + \rho g h = \text{constant along a streamline}$$</div>
+<p>Three conditions: (1) incompressible, (2) non-viscous, (3) steady flow.</p>
+<p>This is really conservation of energy per unit volume: pressure energy + KE + PE = const.</p>
+
+<h4>Horizontal flow (h = const):</h4>
+<div class="f k">$$p + \frac{1}{2}\rho v^2 = \text{constant}$$</div>
+<p><strong>Bernoulli's principle:</strong> fast flow → low pressure. Slow flow → high pressure.</p>
+
+<div class="graph">
+<svg viewBox="0 0 480 180" xmlns="http://www.w3.org/2000/svg">
+<rect width="480" height="180" fill="#101018" rx="8"/>
+<!-- wide section -->
+<rect x="30" y="40" width="140" height="100" rx="4" fill="none" stroke="#5a5a70" stroke-width="1.5"/>
+<!-- narrow section -->
+<rect x="170" y="60" width="120" height="60" rx="4" fill="none" stroke="#5a5a70" stroke-width="1.5"/>
+<!-- wide again -->
+<rect x="290" y="40" width="140" height="100" rx="4" fill="none" stroke="#5a5a70" stroke-width="1.5"/>
+<!-- flow arrows -->
+<text x="100" y="95" fill="#4d8aff" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">v₁ (slow)</text>
+<text x="100" y="110" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">p₁ (high)</text>
+<text x="230" y="95" fill="#4d8aff" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">v₂ (fast)</text>
+<text x="230" y="110" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">p₂ (low)</text>
+<text x="360" y="95" fill="#4d8aff" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">v₃ (slow)</text>
+<text x="360" y="110" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">p₃ (high)</text>
+<!-- arrows -->
+<line x1="60" y1="75" x2="130" y2="75" stroke="#3dd6c8" stroke-width="1.5" marker-end="url(#a2)"/>
+<line x1="190" y1="82" x2="270" y2="82" stroke="#3dd6c8" stroke-width="2.5" marker-end="url(#a2)"/>
+<line x1="310" y1="75" x2="400" y2="75" stroke="#3dd6c8" stroke-width="1.5" marker-end="url(#a2)"/>
+<text x="240" y="170" fill="#7a7a98" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">Venturi effect: narrow → fast → low pressure</text>
+<defs><marker id="a2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#3dd6c8"/></marker></defs>
+</svg>
+<div class="graph-cap">Bernoulli's principle: constriction increases speed, decreases pressure</div>
+</div>
+
+<h3>Torricelli's Equation</h3>
+<div class="f k">$$v = \sqrt{2gh}$$</div>
+<p>Speed of efflux from a hole at depth \(h\) below the surface. Derived from Bernoulli's equation (both surface and hole are at atmospheric pressure; surface speed ≈ 0 if tank is wide).</p>
+
+<h3>Pitot-Static Tube</h3>
+<p>Measures fluid velocity using the difference between stagnation pressure (Pitot) and static pressure.</p>
+<div class="f">$$v = \sqrt{\frac{2(p_2 - p_1)}{\rho}} = \sqrt{2g\Delta h}$$</div>
+<p>where \(\Delta h\) = height difference in the manometer tubes.</p>
+
+<h3>Archimedes' Principle</h3>
+<div class="f">$$F_{\text{upthrust}} = \rho_{\text{fluid}} \cdot V_{\text{displaced}} \cdot g$$</div>
+<p>An object in a fluid experiences an upward force equal to the weight of fluid it displaces.</p>
+<p>Object floats when upthrust = weight: \(\rho_{\text{fluid}} V_{\text{submerged}} g = \rho_{\text{object}} V_{\text{object}} g\).</p>
+
+<h3>Pascal's Principle</h3>
+<p>Any pressure applied to an enclosed fluid is transmitted undiminished to every part of the fluid and to the walls of its container.</p>
+<p>This is the basis of hydraulic systems:</p>
+<div class="f">$$\frac{F_1}{A_1} = \frac{F_2}{A_2} \qquad p_1 = p_2$$</div>
+<p>A small force on a small piston creates a large force on a large piston. Force is multiplied by the area ratio. But volume of fluid displaced is the same, so the large piston moves a smaller distance.</p>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Hydraulic Press</div>
+<p>A hydraulic press has a small piston of area 0.01 m² and a large piston of area 0.5 m². A force of 200 N is applied to the small piston. Find the force on the large piston.</p>
+<p>\(F_2 = F_1 \times \frac{A_2}{A_1} = 200 \times \frac{0.5}{0.01} = 10000\) N</p>
+<p>Force is multiplied by 50×, but the large piston moves 50× less distance.</p>
+</div>
+
+<h3>Manometer</h3>
+<p>A U-tube manometer measures gas pressure. For an open-ended manometer:</p>
+<p>If gas side is higher: \(p_{\text{gas}} = p_{\text{atm}} - \rho gh\) (gas pressure < atmospheric)</p>
+<p>If gas side is lower: \(p_{\text{gas}} = p_{\text{atm}} + \rho gh\) (gas pressure > atmospheric)</p>
+
+<h3>Applications of Bernoulli's Principle</h3>
+<p><strong>Aerofoil / wing lift:</strong> Air moves faster over the curved top surface → lower pressure above → net upward force (lift).</p>
+<p><strong>Venturi meter:</strong> Constriction in pipe → speed up → pressure drop → measure flow rate from pressure difference.</p>
+<p><strong>Atomizer/spray:</strong> Fast air over a tube creates low pressure, drawing liquid up.</p>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Torricelli</div>
+<p>A large open tank of water has a small hole 3 m below the surface. Find the speed of water leaving the hole.</p>
+<p>\(v = \sqrt{2 \times 9.81 \times 3} = \sqrt{58.86} = 7.67\) m/s</p>
+</div>
+
+</div></div>
+
+<!-- ===================== 7. STRESS-STRAIN ===================== -->
+<div class="sec c7 o" id="ss">
+<div class="sec-h" onclick="this.parentElement.classList.toggle('o')">
+<span class="n">07</span><h2>Stress, Strain & Materials</h2><span class="tg">+</span>
+</div>
+<div class="sec-b">
+
+<h3>Hooke's Law</h3>
+<div class="f k">$$F = k\Delta l$$</div>
+<p>Extension is proportional to applied force, up to the <strong>limit of proportionality</strong>.</p>
+
+<h3>Stress, Strain, Young Modulus</h3>
+<div class="f k">$$\sigma = \frac{F}{A} \qquad \varepsilon = \frac{\Delta l}{l_0} \qquad E = \frac{\sigma}{\varepsilon} = \frac{Fl_0}{A\Delta l}$$</div>
+<table>
+<tr><th>Quantity</th><th>Formula</th><th>Unit</th><th>Notes</th></tr>
+<tr><td>Stress (σ)</td><td>F/A</td><td>Pa (N/m²)</td><td>Like pressure. Use \(A = \pi d^2/4\)</td></tr>
+<tr><td>Strain (ε)</td><td>Δl / l₀</td><td>No units</td><td>Ratio. Can be given as %</td></tr>
+<tr><td>Young modulus (E)</td><td>σ/ε</td><td>Pa (GPa)</td><td>Material property. Gradient of stress-strain graph in linear region</td></tr>
+</table>
+
+<h3>Stress-Strain Curves</h3>
+<div class="graph">
+<svg viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg">
+<rect width="500" height="320" fill="#101018" rx="8"/>
+<line x1="60" y1="280" x2="460" y2="280" stroke="#3a3a50" stroke-width="1.5"/>
+<line x1="60" y1="280" x2="60" y2="20" stroke="#3a3a50" stroke-width="1.5"/>
+<text x="260" y="310" fill="#7a7a98" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">strain ε</text>
+<text x="20" y="150" fill="#7a7a98" font-family="IBM Plex Mono" font-size="11" text-anchor="middle" transform="rotate(-90,20,150)">stress σ</text>
+<!-- Ductile material (like copper) -->
+<path d="M60,280 L160,120" stroke="#4d8aff" stroke-width="2.5"/>
+<path d="M160,120 Q180,100 200,90 Q230,78 270,70 Q310,66 340,72 Q370,80 390,100" stroke="#4d8aff" stroke-width="2.5" fill="none"/>
+<circle cx="390" cy="100" r="4" fill="#ff5c5c"/>
+<text x="395" y="98" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="9">fracture</text>
+<!-- Key points -->
+<circle cx="160" cy="120" r="3" fill="#ffc640"/>
+<text x="145" y="138" fill="#ffc640" font-family="IBM Plex Mono" font-size="9">P</text>
+<circle cx="180" cy="102" r="3" fill="#3dd6c8"/>
+<text x="170" y="100" fill="#3dd6c8" font-family="IBM Plex Mono" font-size="9">E</text>
+<circle cx="270" cy="70" r="3" fill="#b06cff"/>
+<text x="260" y="60" fill="#b06cff" font-family="IBM Plex Mono" font-size="9">UTS</text>
+<!-- Brittle material -->
+<path d="M60,280 L180,100" stroke="#ff5c5c" stroke-width="2" stroke-dasharray="6,3"/>
+<circle cx="180" cy="100" r="4" fill="#ff5c5c"/>
+<text x="190" y="110" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="9">brittle</text>
+<!-- Legend -->
+<line x1="300" y1="250" x2="330" y2="250" stroke="#4d8aff" stroke-width="2"/>
+<text x="335" y="254" fill="#4d8aff" font-family="IBM Plex Mono" font-size="9">ductile</text>
+<line x1="300" y1="265" x2="330" y2="265" stroke="#ff5c5c" stroke-width="2" stroke-dasharray="6,3"/>
+<text x="335" y="269" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="9">brittle</text>
+<!-- labels -->
+<text x="110" y="210" fill="#7a7a98" font-family="IBM Plex Mono" font-size="9" transform="rotate(-50,110,210)">gradient = E</text>
+<text x="85" y="150" fill="#ffc640" font-family="IBM Plex Mono" font-size="8">P = proportionality limit</text>
+<text x="85" y="163" fill="#3dd6c8" font-family="IBM Plex Mono" font-size="8">E = elastic limit</text>
+<text x="85" y="176" fill="#b06cff" font-family="IBM Plex Mono" font-size="8">UTS = ultimate tensile stress</text>
+</svg>
+<div class="graph-cap">Stress-strain curves for ductile (solid) and brittle (dashed) materials</div>
+</div>
+
+<table>
+<tr><th>Point</th><th>What it means</th></tr>
+<tr><td>P (Limit of Proportionality)</td><td>Beyond this, Hooke's law (σ ∝ ε) no longer holds. Young modulus only applies before P.</td></tr>
+<tr><td>E (Elastic Limit)</td><td>Beyond this, permanent deformation. Remove force → material does NOT return to original length.</td></tr>
+<tr><td>Yield Point</td><td>Rapid increase in strain with little/no increase in stress. Material "gives way."</td></tr>
+<tr><td>UTS (Ultimate Tensile Stress)</td><td>Maximum stress the material can withstand. After this, it necks and breaks.</td></tr>
+</table>
+
+<h3>Elastic vs Plastic</h3>
+<p><strong>Elastic</strong>: material returns to original dimensions when force is removed (below elastic limit). Energy stored = energy recovered.</p>
+<p><strong>Plastic</strong>: permanent deformation after force removed. Some energy lost as heat in rearranging atomic structure.</p>
+
+<h3>Brittle vs Ductile</h3>
+<p><strong>Brittle</strong> (glass, cast iron, ceramics): breaks at or near the elastic limit with no plastic deformation. Snaps suddenly.</p>
+<p><strong>Ductile</strong> (copper, gold, mild steel): can be drawn into wires. Shows large plastic region before breaking. Can be shaped by hammering/rolling.</p>
+
+<h3>Elastic Potential Energy (Strain Energy)</h3>
+<div class="f k">$$E_{\text{elastic}} = \frac{1}{2}F\Delta l = \frac{1}{2}k(\Delta l)^2$$</div>
+<p>This equals the area under the force-extension graph (in the linear/Hookean region).</p>
+<div class="warn">If the material has been stretched beyond the limit of proportionality, you can't use \(\frac{1}{2}k\Delta l^2\). You must find the area under the actual curve.</div>
+
+<h3>Springs in Series and Parallel</h3>
+<div class="f">$$\text{Series: } \frac{1}{k_{\text{total}}} = \frac{1}{k_1} + \frac{1}{k_2} \qquad \text{Parallel: } k_{\text{total}} = k_1 + k_2$$</div>
+<p>Series: springs stretch more (softer system, lower k). Parallel: springs share the load (stiffer system, higher k).</p>
+<div class="kp">This is the OPPOSITE of resistors. Springs in series combine like resistors in parallel, and vice versa.</div>
+
+<h3>Loading and Unloading Curves</h3>
+<p>For a metal wire within the elastic limit: loading and unloading follow the same straight line (no energy lost).</p>
+<p>Beyond the elastic limit: unloading curve is parallel to the original but displaced (permanent extension). Area between curves = energy dissipated as heat.</p>
+<p>For rubber: loading and unloading follow DIFFERENT curves even within elastic behaviour. The area between = energy converted to heat (hysteresis). Rubber returns to original length but loses energy each cycle.</p>
+<div class="tip">Rubber is elastic (returns to shape) but does NOT obey Hooke's law (not a straight line). These are different concepts.</div>
+
+<h3>Experimental Determination of Young Modulus</h3>
+<p>Apparatus: long thin wire, clamped at one end. Micrometer to measure diameter. Ruler to measure original length and extension. Masses to provide known force.</p>
+<p>Method: measure original length \(l_0\) with ruler. Measure diameter \(d\) with micrometer at several points (check for uniformity). Add masses one at a time, recording extension each time. Plot force vs extension graph. Gradient = \(k = EA/l_0\), so \(E = \text{gradient} \times l_0/A\).</p>
+<div class="kp">Use a LONG, THIN wire to get a measurable extension. The wire should be long (2+ m) and thin (< 1 mm diameter).</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example</div>
+<p>A steel wire (length 1.5 m, diameter 0.8 mm, \(E = 200\) GPa) has a 400 N load applied. Find extension and strain energy.</p>
+<p><span class="st">Step 1:</span> \(A = \frac{\pi(0.8 \times 10^{-3})^2}{4} = 5.03 \times 10^{-7}\) m²</p>
+<p><span class="st">Step 2:</span> \(\Delta l = \frac{Fl_0}{EA} = \frac{400 \times 1.5}{200 \times 10^9 \times 5.03 \times 10^{-7}} = \frac{600}{100600} = 5.96 \times 10^{-3}\) m ≈ 6.0 mm</p>
+<p><span class="st">Step 3:</span> \(E_{\text{elastic}} = \frac{1}{2}(400)(5.96 \times 10^{-3}) = 1.19\) J</p>
+</div>
+
+</div></div>
+
+<!-- ===================== 8. HEAT ENGINES ===================== -->
+<div class="sec c8 o" id="he">
+<div class="sec-h" onclick="this.parentElement.classList.toggle('o')">
+<span class="n">08</span><h2>Heat Engines & Thermodynamics</h2><span class="tg">+</span>
+</div>
+<div class="sec-b">
+
+<h3>Internal Energy</h3>
+<div class="f">$$U = E_K + E_P$$</div>
+<p>= sum of kinetic energies (random molecular motion) and potential energies (intermolecular forces) of all molecules.</p>
+<p>For an <strong>ideal gas</strong>: no intermolecular forces, so \(U = E_K\) only. \(U\) depends only on temperature \(T\).</p>
+<p>Monoatomic: \(U = \frac{3}{2}nRT\). Diatomic: \(U = \frac{5}{2}nRT\).</p>
+
+<h3>First Law of Thermodynamics</h3>
+<div class="f k">$$\Delta U = Q + W_{\text{on}}$$</div>
+<p><strong>Increase in internal energy = heat added TO system + work done ON the system</strong></p>
+
+<div class="warn">Sign conventions:
+<br>• \(Q > 0\): heat flows INTO system. \(Q < 0\): heat leaves system.
+<br>• \(W_{\text{on}} > 0\): work done ON system (compression). \(W_{\text{on}} < 0\): work done BY system (expansion).
+<br>Some textbooks write \(\Delta U = Q - W_{\text{by}}\) instead. Same physics, different sign convention.</div>
+
+<h3>Work Done by Gas</h3>
+<div class="f">$$W_{\text{by gas}} = p\Delta V \quad \text{(isobaric)} \qquad W = \text{area under p-V curve}$$</div>
+
+<h3>Thermodynamic Processes</h3>
+<table>
+<tr><th>Process</th><th>What's constant</th><th>First law becomes</th><th>On p-V diagram</th></tr>
+<tr><td>Isothermal (T = const)</td><td>Temperature</td><td>\(\Delta U = 0\), so \(Q = -W_{\text{on}} = W_{\text{by}}\)</td><td>Hyperbola (pV = const)</td></tr>
+<tr><td>Isobaric (p = const)</td><td>Pressure</td><td>\(\Delta U = Q + W_{\text{on}}\), \(W = p\Delta V\)</td><td>Horizontal line</td></tr>
+<tr><td>Isochoric (V = const)</td><td>Volume</td><td>\(W = 0\), so \(\Delta U = Q\)</td><td>Vertical line</td></tr>
+<tr><td>Adiabatic (Q = 0)</td><td>No heat exchange</td><td>\(\Delta U = W_{\text{on}}\)</td><td>Steeper than isotherm</td></tr>
+</table>
+
+<div class="graph">
+<svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg">
+<rect width="440" height="300" fill="#101018" rx="8"/>
+<line x1="60" y1="260" x2="400" y2="260" stroke="#3a3a50" stroke-width="1.5"/>
+<line x1="60" y1="260" x2="60" y2="20" stroke="#3a3a50" stroke-width="1.5"/>
+<text x="230" y="290" fill="#7a7a98" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">Volume V</text>
+<text x="20" y="140" fill="#7a7a98" font-family="IBM Plex Mono" font-size="11" text-anchor="middle" transform="rotate(-90,20,140)">Pressure p</text>
+<!-- Isothermal -->
+<path d="M100,50 Q150,80 200,120 Q260,170 360,210" stroke="#4d8aff" stroke-width="2.5" fill="none"/>
+<text x="365" y="205" fill="#4d8aff" font-family="IBM Plex Mono" font-size="10">isothermal</text>
+<!-- Adiabatic (steeper) -->
+<path d="M100,50 Q140,100 180,160 Q220,220 280,245" stroke="#ff5c5c" stroke-width="2.5" fill="none"/>
+<text x="285" y="242" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="10">adiabatic</text>
+<!-- Isobaric -->
+<line x1="100" y1="120" x2="350" y2="120" stroke="#3dd6c8" stroke-width="2" stroke-dasharray="6,3"/>
+<text x="355" y="117" fill="#3dd6c8" font-family="IBM Plex Mono" font-size="10">isobaric</text>
+<!-- Isochoric -->
+<line x1="200" y1="50" x2="200" y2="240" stroke="#ffc640" stroke-width="2" stroke-dasharray="6,3"/>
+<text x="210" y="47" fill="#ffc640" font-family="IBM Plex Mono" font-size="10">isochoric</text>
+</svg>
+<div class="graph-cap">Four thermodynamic processes on a p-V diagram</div>
+</div>
+
+<div class="kp">Adiabatic expansion → gas cools (does work at the expense of internal energy). Adiabatic compression → gas heats up.</div>
+<div class="kp">In an isothermal process, all heat added becomes work (since ΔU = 0). The process must be very slow for temperature to stay constant.</div>
+
+<h3>Second Law of Thermodynamics</h3>
+<p>Statement 1 (Kelvin-Planck): No heat engine can convert ALL heat into work. Efficiency is always < 100%.</p>
+<p>Statement 2 (Clausius): Heat cannot spontaneously flow from cold to hot.</p>
+<p>Statement 3 (Entropy): The entropy of an isolated system never decreases. \(\Delta S \geq 0\).</p>
+
+<h3>Heat Engine</h3>
+<p>A cyclic device: takes in heat \(Q_H\) from hot reservoir → does work \(W\) → rejects heat \(Q_C\) to cold reservoir.</p>
+<div class="f k">$$W = Q_H - Q_C$$</div>
+<div class="f k">$$\eta = \frac{W}{Q_H} = \frac{Q_H - Q_C}{Q_H} = 1 - \frac{Q_C}{Q_H}$$</div>
+
+<div class="graph">
+<svg viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+<rect width="300" height="280" fill="#101018" rx="8"/>
+<!-- Hot reservoir -->
+<rect x="80" y="20" width="140" height="40" rx="6" fill="rgba(255,92,92,0.15)" stroke="#ff5c5c" stroke-width="1.5"/>
+<text x="150" y="45" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">HOT  T_H</text>
+<!-- Engine -->
+<circle cx="150" cy="130" r="35" fill="rgba(255,198,64,0.1)" stroke="#ffc640" stroke-width="1.5"/>
+<text x="150" y="134" fill="#ffc640" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">ENGINE</text>
+<!-- Cold reservoir -->
+<rect x="80" y="220" width="140" height="40" rx="6" fill="rgba(77,138,255,0.15)" stroke="#4d8aff" stroke-width="1.5"/>
+<text x="150" y="245" fill="#4d8aff" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">COLD  T_C</text>
+<!-- QH arrow -->
+<line x1="150" y1="60" x2="150" y2="95" stroke="#ff5c5c" stroke-width="2" marker-end="url(#a3)"/>
+<text x="170" y="82" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="10">Q_H</text>
+<!-- QC arrow -->
+<line x1="150" y1="165" x2="150" y2="220" stroke="#4d8aff" stroke-width="2" marker-end="url(#a4)"/>
+<text x="170" y="198" fill="#4d8aff" font-family="IBM Plex Mono" font-size="10">Q_C</text>
+<!-- W arrow -->
+<line x1="185" y1="130" x2="260" y2="130" stroke="#3dd6c8" stroke-width="2" marker-end="url(#a5)"/>
+<text x="230" y="122" fill="#3dd6c8" font-family="IBM Plex Mono" font-size="10">W</text>
+<defs>
+<marker id="a3" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#ff5c5c"/></marker>
+<marker id="a4" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#4d8aff"/></marker>
+<marker id="a5" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#3dd6c8"/></marker>
+</defs>
+</svg>
+<div class="graph-cap">Heat engine energy flow: Q_H = W + Q_C</div>
+</div>
+
+<h3>Carnot Engine</h3>
+<p>The theoretical maximum efficiency between two given temperatures. Consists of 2 isothermal + 2 adiabatic processes, all reversible.</p>
+<div class="f k">$$\eta_{\text{Carnot}} = 1 - \frac{T_C}{T_H} = \frac{T_H - T_C}{T_H}$$</div>
+<p>where \(T_H\) and \(T_C\) are absolute temperatures in <strong>kelvin</strong>.</p>
+<div class="warn">\(\eta_{\text{real}} < \eta_{\text{Carnot}}\) ALWAYS. A real engine cannot reach Carnot efficiency because of friction, irreversible heat transfer, etc.</div>
+<div class="kp">To increase Carnot efficiency: raise \(T_H\) or lower \(T_C\). You can never reach 100% because that would require \(T_C = 0\) K.</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example 1</div>
+<p>A Carnot engine operates between 800 K and 300 K. Find efficiency and work done per 4000 J of input heat.</p>
+<p><span class="st">η:</span> \(1 - 300/800 = 1 - 0.375 = 0.625 = 62.5\%\)</p>
+<p><span class="st">W:</span> \(0.625 \times 4000 = 2500\) J</p>
+<p><span class="st">Q_C:</span> \(4000 - 2500 = 1500\) J</p>
+</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example 2 — First Law Application</div>
+<p>A gas expands isobarically at 200 kPa from 0.01 m³ to 0.03 m³. It absorbs 8000 J of heat. Find the work done by the gas and the change in internal energy.</p>
+<p><span class="st">W by gas:</span> \(p\Delta V = 200000 \times (0.03 - 0.01) = 200000 \times 0.02 = 4000\) J</p>
+<p><span class="st">First law:</span> \(\Delta U = Q - W_{\text{by}} = 8000 - 4000 = 4000\) J</p>
+<p>Internal energy increases by 4000 J (temperature rises).</p>
+</div>
+
+<h3>Entropy</h3>
+<div class="f">$$\Delta S = \frac{Q}{T}$$</div>
+<p>For a reversible process at constant temperature. Unit: J/K.</p>
+<p>Second law in entropy form: \(\Delta S_{\text{total}} \geq 0\) for any real process.</p>
+<p>Adding heat → entropy increases. Removing heat → entropy decreases. For an isolated system, entropy can only increase or stay the same.</p>
+
+<h3>Reversed Heat Engine (Refrigerator / Heat Pump)</h3>
+<p>A refrigerator works as a reversed heat engine: work is done ON the system to transfer heat FROM cold to hot.</p>
+<div class="f">$$W = Q_H - Q_C$$</div>
+<p>Coefficient of performance (COP) for a fridge: \(\text{COP} = Q_C / W\)</p>
+<p>For a heat pump (heating): \(\text{COP} = Q_H / W\)</p>
+<div class="kp">COP can be > 1 (unlike efficiency). A heat pump with COP = 4 delivers 4 J of heat for every 1 J of work input.</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Full First Law Problem</div>
+<p>2 moles of an ideal monoatomic gas at 300 K are heated at constant volume to 500 K. Then expanded at constant pressure back to original volume. Find Q, W, ΔU for each step.</p>
+<p><span class="st">Step A (isochoric, V = const):</span></p>
+<p>\(W = 0\) (no volume change)</p>
+<p>\(\Delta U = \frac{3}{2}nR\Delta T = \frac{3}{2}(2)(8.31)(200) = 4986\) J</p>
+<p>\(Q = \Delta U + W = 4986\) J (all heat goes to internal energy)</p>
+<p><span class="st">Step B (isobaric, p = const):</span></p>
+<p>Need to find temperatures and volumes. At constant V: \(p_1/T_1 = p_2/T_2\) so \(p_2 = p_1(500/300) = 5p_1/3\).</p>
+<p>At constant p = \(p_2\), going back to original V: \(V_2/T_2 = V_1/T_3\), and since \(p_2V_1 = nRT_3\), we get \(T_3 = T_2 \times V_1/V_2 = 500 \times V_1/V_1 = 300\) K (returns to original T since back to same V at same p as a different isobar... this requires more careful analysis using ideal gas law for each state).</p>
+<p>The key point: for each process, apply the first law \(\Delta U = Q - W_{\text{by}}\) and use the appropriate relationships.</p>
+</div>
+
+<div class="ex">
+<div class="ex-t">Worked Example — Efficiency Comparison</div>
+<p>Engine A: \(T_H = 600\) K, \(T_C = 300\) K. Engine B: \(T_H = 900\) K, \(T_C = 450\) K. Which has higher Carnot efficiency?</p>
+<p><span class="st">Engine A:</span> \(\eta = 1 - 300/600 = 0.5 = 50\%\)</p>
+<p><span class="st">Engine B:</span> \(\eta = 1 - 450/900 = 0.5 = 50\%\)</p>
+<p>Same! It's the RATIO \(T_C/T_H\) that matters, not the absolute temperatures.</p>
+<p>But if \(T_C\) is reduced by 50 K for both:</p>
+<p>Engine A: \(1 - 250/600 = 58.3\%\). Engine B: \(1 - 400/900 = 55.6\%\).</p>
+<p>Reducing \(T_C\) has a bigger effect when \(T_H\) is lower.</p>
+</div>
+
+</div></div>
+
+<!-- ===================== PRACTICE PROBLEMS ===================== -->
+<div class="sec c2 o" id="pp" style="border-color:var(--green);">
+<div class="sec-h" onclick="this.parentElement.classList.toggle('o')">
+<span class="n" style="background:rgba(52,211,153,.13);color:var(--green);">✎</span><h2>Practice Problems (Try Before Checking)</h2><span class="tg">+</span>
+</div>
+<div class="sec-b">
+
+<h3>Kinematics</h3>
+<div class="ex"><div class="ex-t">K1</div>
+<p>A train accelerates from 10 m/s to 30 m/s over 400 m. Find acceleration and time.</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">\(v^2 = u^2 + 2as \Rightarrow 900 = 100 + 800a \Rightarrow a = 1.0\) m/s²</p>
+<p>\(v = u + at \Rightarrow t = 20\) s</p></details></div>
+
+<div class="ex"><div class="ex-t">K2</div>
+<p>A projectile is launched at 40 m/s at 45°. Find max height, time of flight, and range.</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">\(v_{0y} = 28.28\) m/s. Max height: \(h = v_{0y}^2/2g = 40.8\) m.</p>
+<p>Time up: 2.88 s. Total: 5.77 s. Range: \(28.28 \times 5.77 = 163\) m.</p></details></div>
+
+<div class="ex"><div class="ex-t">K3</div>
+<p>Max friction = 6000 N for a 1500 kg car on r = 100 m bend. Max speed?</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">\(v = \sqrt{Fr/m} = \sqrt{400} = 20\) m/s</p></details></div>
+
+<h3>Dynamics</h3>
+<div class="ex"><div class="ex-t">D1</div>
+<p>3 kg and 5 kg blocks touching on frictionless surface. 40 N pushes the 3 kg. Find (a) acceleration, (b) contact force.</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">(a) \(a = 40/8 = 5\) m/s². (b) Contact force = \(5 \times 5 = 25\) N</p></details></div>
+
+<div class="ex"><div class="ex-t">D2</div>
+<p>A 2 kg mass on a dynamometer in an elevator reads 24 N. What's happening?</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">Weight = 19.62 N. Reading > weight → accelerating UP. \(a = (24/2) - 9.81 = 2.19\) m/s²</p></details></div>
+
+<div class="ex"><div class="ex-t">D3</div>
+<p>6 kg on 40° slope, \(\mu_k = 0.25\). Find acceleration.</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">\(a = g\sin40° - \mu g\cos40° = 9.81(0.643 - 0.25 \times 0.766) = 9.81(0.643 - 0.192) = 4.43\) m/s²</p></details></div>
+
+<h3>Statics</h3>
+<div class="ex"><div class="ex-t">S1</div>
+<p>3 m beam (120 N), hinged at wall. 200 N at free end. Cable at 45° from free end to wall. Find T.</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">Moments about hinge: \(T\sin45° \times 3 = 200(3) + 120(1.5) = 780\). \(T = 780/2.121 = 367.7\) N</p></details></div>
+
+<h3>Conservation</h3>
+<div class="ex"><div class="ex-t">C1 — Ballistic Pendulum</div>
+<p>50 g bullet at 400 m/s into 4.95 kg block. Find: speed after, KE lost, height risen.</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">\(v = 0.05(400)/5 = 4\) m/s. KE: 4000→40 J, lost 3960 J. \(h = 16/19.62 = 0.816\) m.</p></details></div>
+
+<div class="ex"><div class="ex-t">C2</div>
+<p>1200 kg car brakes from 25 m/s. Thermal energy in brakes?</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">\(E = \frac{1}{2}(1200)(625) = 375000\) J = 375 kJ</p></details></div>
+
+<h3>SHM</h3>
+<div class="ex"><div class="ex-t">O1</div>
+<p>Pendulum l = 0.9 m, A = 5 cm. Find T, \(v_{\max}\), \(a_{\max}\), and v when x = 3 cm.</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">\(T = 2\pi\sqrt{0.9/9.81} = 1.903\) s. \(\omega = 3.302\) rad/s.</p>
+<p>\(v_{\max} = 0.05 \times 3.302 = 0.165\) m/s. \(a_{\max} = 0.05 \times 10.9 = 0.545\) m/s².</p>
+<p>\(v = 3.302\sqrt{0.05^2 - 0.03^2} = 3.302 \times 0.04 = 0.132\) m/s.</p></details></div>
+
+<div class="ex"><div class="ex-t">O2</div>
+<p>Mass-spring T = 0.5 s, A = 8 cm, starts at x = +A. Write x(t) and find x at t = 0.3 s.</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">\(x = 0.08\cos(4\pi t)\). At t = 0.3: \(x = 0.08\cos(1.2\pi) = 0.08(-0.809) = -6.47\) cm</p></details></div>
+
+<h3>Fluids</h3>
+<div class="ex"><div class="ex-t">F1</div>
+<p>Tank with tap 2.5 m below surface, tap diameter 2 cm. Find speed and flow rate.</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">\(v = \sqrt{2(9.81)(2.5)} = 7.00\) m/s. \(Q = \pi(0.01)^2 \times 7 = 2.2 \times 10^{-3}\) m³/s</p></details></div>
+
+<div class="ex"><div class="ex-t">F2</div>
+<p>Oil ρ = 800, A₁ = 0.1 m², v₁ = 0.5 m/s, p₁ = 400 kPa, A₂ = 0.025 m². Find v₂, p₂.</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">\(v_2 = 2.0\) m/s. \(p_2 = 400000 + 400(0.25 - 4) = 398500\) Pa</p></details></div>
+
+<h3>Stress-Strain</h3>
+<div class="ex"><div class="ex-t">M1</div>
+<p>Copper wire (E = 130 GPa), l = 3 m, d = 1.2 mm, holds 50 kg. Find stress, strain, extension.</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">\(A = 1.131 \times 10^{-6}\) m². σ = 434 MPa. ε = 3.34×10⁻³. Δl = 10 mm.</p></details></div>
+
+<div class="ex"><div class="ex-t">M2</div>
+<p>Springs k₁ = 100, k₂ = 200 in series. 3 kg hangs. Total extension?</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">\(k = 200/3 = 66.7\) N/m. \(\Delta l = 29.43/66.7 = 44.1\) cm</p></details></div>
+
+<h3>Heat Engines</h3>
+<div class="ex"><div class="ex-t">H1</div>
+<p>Gas at 100 kPa, V = 0.02 m³, heated at const p until V doubles. 8000 J heat added. Find W and ΔU.</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">W = pΔV = 100000 × 0.02 = 2000 J. ΔU = Q - W = 6000 J.</p></details></div>
+
+<div class="ex"><div class="ex-t">H2</div>
+<p>Power plant: T_H = 550°C, T_C = 30°C, actual η = 35%, Q_H = 500 MW. Find Carnot η, power output, heat rejected.</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">Carnot: 1 - 303/823 = 63.2%. Output: 175 MW. Rejected: 325 MW.</p></details></div>
+
+<div class="ex"><div class="ex-t">H3</div>
+<p>Adiabatic compression of 2 mol monoatomic gas, 300 K → 450 K. Find ΔU and W_on.</p>
+<details style="margin-top:8px;cursor:pointer;color:var(--teal);"><summary style="font-family:'IBM Plex Mono';font-size:12px;">Show Solution</summary>
+<p style="margin-top:8px;">ΔU = (3/2)(2)(8.31)(150) = 3739.5 J = W_on (since Q = 0).</p></details></div>
+
+</div></div>
+
+
+<!-- ===================== QUICK REFERENCE ===================== -->
+<div class="sec c1 o" id="qr" style="border-color:var(--green);">
+<div class="sec-h" onclick="this.parentElement.classList.toggle('o')">
+<span class="n" style="background:rgba(52,211,153,.13);color:var(--green);">★</span><h2>Quick Reference & Common Mistakes</h2><span class="tg">+</span>
+</div>
+<div class="sec-b">
+
+<h3>Top 20 Exam Mistakes</h3>
+
+<div class="warn">1. Not converting units. cm→m, g→kg, kPa→Pa, mm²→m². ALWAYS convert before plugging in.</div>
+<div class="warn">2. Using SUVAT when acceleration is NOT constant.</div>
+<div class="warn">3. Confusing mass (kg, scalar) and weight (N, vector). \(W = mg\).</div>
+<div class="warn">4. Wrong sign convention. Pick + direction at the start and stick with it.</div>
+<div class="warn">5. Saying velocity = 0 at top of projectile. Only \(v_y = 0\); horizontal velocity \(v_x\) stays constant.</div>
+<div class="warn">6. Treating centripetal force as a separate force. It's the NET force toward the centre provided by real forces (tension, gravity, friction).</div>
+<div class="warn">7. Third-law pairs must act on DIFFERENT objects. Weight and normal on the SAME body are NOT a pair.</div>
+<div class="warn">8. Using wrong distance for moments. Must be PERPENDICULAR distance from pivot to LINE OF ACTION.</div>
+<div class="warn">9. Momentum is conserved in ALL collisions. KE is only conserved in elastic ones.</div>
+<div class="warn">10. Confusing period (T, seconds) and frequency (f, Hz). \(T = 1/f\).</div>
+<div class="warn">11. Using \(\sin\) when object starts at max displacement (should be \(\cos\)). \(x = A\sin\omega t\) starts at equilibrium; \(x = A\cos\omega t\) starts at amplitude.</div>
+<div class="warn">12. Applying Bernoulli without checking: incompressible, non-viscous, steady flow.</div>
+<div class="warn">13. Using \(\frac{1}{2}k\Delta l^2\) beyond the elastic limit — only valid in Hooke's law region.</div>
+<div class="warn">14. Writing units for strain. Strain = ratio, dimensionless. No units.</div>
+<div class="warn">15. Using diameter for area instead of radius. \(A = \pi r^2 = \pi d^2/4\).</div>
+<div class="warn">16. Using °C in Carnot efficiency. MUST use kelvin.</div>
+<div class="warn">17. Confusing adiabatic (\(Q = 0\)) with isothermal (\(\Delta U = 0\)). Completely different processes.</div>
+<div class="warn">18. Getting heat engine formula wrong. \(W = Q_H - Q_C\), efficiency = \(W/Q_H\).</div>
+<div class="warn">19. Saying damped amplitude decreases linearly. It decays exponentially.</div>
+<div class="warn">20. Confusing force-extension graph (sample-dependent) with stress-strain graph (material property).</div>
+
+<h3>Graph Interpretation Master Table</h3>
+<table>
+<tr><th>Graph</th><th>Gradient =</th><th>Area =</th></tr>
+<tr><td>s-t</td><td>velocity</td><td>—</td></tr>
+<tr><td>v-t</td><td>acceleration</td><td>displacement</td></tr>
+<tr><td>a-t</td><td>—</td><td>change in velocity</td></tr>
+<tr><td>F-t</td><td>—</td><td>impulse (Δp)</td></tr>
+<tr><td>F-x (extension)</td><td>spring constant k</td><td>work done / elastic PE</td></tr>
+<tr><td>σ-ε (stress-strain)</td><td>Young modulus E</td><td>energy per unit volume</td></tr>
+<tr><td>p-V</td><td>—</td><td>work done by/on gas</td></tr>
+<tr><td>momentum-time</td><td>net force</td><td>—</td></tr>
+<tr><td>a-x (SHM test)</td><td>−ω²</td><td>—</td></tr>
+<tr><td>T² vs l (pendulum)</td><td>4π²/g</td><td>—</td></tr>
+</table>
+
+<h3>More Worked Examples</h3>
+
+<div class="ex">
+<div class="ex-t">Conical Pendulum</div>
+<p>A 0.5 kg ball on a 0.8 m string moves in a horizontal circle, string at 30° to vertical. Find speed and period.</p>
+<p><span class="st">Step 1:</span> \(r = l\sin30° = 0.4\) m</p>
+<p><span class="st">Step 2:</span> Vertical: \(T\cos30° = mg \Rightarrow T = mg/\cos30° = 4.905/0.866 = 5.66\) N</p>
+<p><span class="st">Step 3:</span> Horizontal: \(T\sin30° = mv^2/r \Rightarrow 2.83 = 0.5v^2/0.4 \Rightarrow v = 1.50\) m/s</p>
+<p><span class="st">Step 4:</span> Period: \(T = 2\pi r/v = 2\pi(0.4)/1.50 = 1.67\) s</p>
+</div>
+
+<div class="ex">
+<div class="ex-t">Impulse from F-t Triangle</div>
+<p>Force rises from 0 to 60 N in 0.1 s, drops to 0 in 0.1 s. Acts on a 2 kg object at rest.</p>
+<p><span class="st">Impulse</span> = area of triangle = ½ × base × height = ½ × 0.2 × 60 = 6 N·s</p>
+<p>\(J = m\Delta v \Rightarrow 6 = 2v \Rightarrow v = 3\) m/s</p>
+</div>
+
+<div class="ex">
+<div class="ex-t">Explosion Problem</div>
+<p>5 kg object at rest explodes: 2 kg at 12 m/s right. Find velocity of 3 kg piece.</p>
+<p>Before: \(p = 0\). After: \(2(12) + 3v = 0 \Rightarrow v = -8\) m/s (left).</p>
+</div>
+
+<div class="ex">
+<div class="ex-t">SHM — Reading a-x Graph</div>
+<p>a-x graph: straight line through origin, gradient = −16. Max displacement = 0.05 m.</p>
+<p>\(\omega^2 = 16 \Rightarrow \omega = 4\) rad/s. \(T = 2\pi/4 = 1.57\) s. \(v_{\max} = 0.05 \times 4 = 0.2\) m/s.</p>
+</div>
+
+<div class="ex">
+<div class="ex-t">Pendulum on the Moon</div>
+<p>Period on Earth: 2.0 s. \(g_E = 9.81\), \(g_M = 1.63\).</p>
+<p>\(T_M/T_E = \sqrt{g_E/g_M} = \sqrt{9.81/1.63} = 2.45\). \(T_M = 2.0 \times 2.45 = 4.9\) s.</p>
+</div>
+
+<div class="ex">
+<div class="ex-t">Adiabatic vs Isothermal Compression</div>
+<p>Gas compressed to half volume. \(\gamma = 5/3\).</p>
+<p><span class="st">Isothermal:</span> \(pV = \text{const}\) → \(p_2 = 2p_0\)</p>
+<p><span class="st">Adiabatic:</span> \(pV^\gamma = \text{const}\) → \(p_2 = p_0 \times 2^{5/3} = 3.17p_0\)</p>
+<p>Adiabatic gives higher pressure because gas heats up during compression (no heat escapes).</p>
+</div>
+
+<h3>Deeper Theory Points</h3>
+
+<h4>Why Don't Heavier Objects Fall Faster?</h4>
+<p>More mass → more gravitational force, BUT also more inertia. \(a = F/m = mg/m = g\). Mass cancels. All objects accelerate at \(g\) in free fall (no air resistance).</p>
+
+<h4>What Young Modulus Actually Means</h4>
+<p>It measures stiffness: resistance to being stretched. High E (steel ~200 GPa): barely extends. Low E (rubber ~0.01 GPa): stretches a lot. It's a material property independent of sample dimensions.</p>
+<p>Connection to spring constant: \(k = EA/l_0\). So shorter, thicker wires of stiffer material have higher k.</p>
+
+<h4>Why Bernoulli Works</h4>
+<p>It's conservation of energy per unit volume along a streamline. \(p\) = pressure energy/volume. \(\frac{1}{2}\rho v^2\) = KE/volume. \(\rho gh\) = PE/volume. No viscosity means no energy loss, so total is constant.</p>
+
+<h4>Why Carnot Is Unreachable</h4>
+<p>Requires perfectly reversible processes (infinitely slow, zero friction). Real engines have friction, finite-speed processes, and irreversible heat transfer. All generate entropy and reduce efficiency.</p>
+
+<h3>Unit Conversions</h3>
+<table>
+<tr><th>From</th><th>To</th><th>×</th></tr>
+<tr><td>km/h</td><td>m/s</td><td>÷ 3.6</td></tr>
+<tr><td>cm</td><td>m</td><td>× 0.01</td></tr>
+<tr><td>mm</td><td>m</td><td>× 10⁻³</td></tr>
+<tr><td>cm²</td><td>m²</td><td>× 10⁻⁴</td></tr>
+<tr><td>mm²</td><td>m²</td><td>× 10⁻⁶</td></tr>
+<tr><td>g</td><td>kg</td><td>× 10⁻³</td></tr>
+<tr><td>kPa</td><td>Pa</td><td>× 10³</td></tr>
+<tr><td>GPa</td><td>Pa</td><td>× 10⁹</td></tr>
+<tr><td>°C</td><td>K</td><td>+ 273</td></tr>
+</table>
+
+<h3>Constants</h3>
+<table>
+<tr><th>Constant</th><th>Value</th></tr>
+<tr><td>g</td><td>9.81 m/s²</td></tr>
+<tr><td>G</td><td>6.67 × 10⁻¹¹ N·m²/kg²</td></tr>
+<tr><td>R</td><td>8.31 J/(mol·K)</td></tr>
+<tr><td>k_B</td><td>1.38 × 10⁻²³ J/K</td></tr>
+<tr><td>N_A</td><td>6.02 × 10²³ /mol</td></tr>
+<tr><td>c</td><td>3.00 × 10⁸ m/s</td></tr>
+</table>
+
+<h3>Force-Extension Graph (Hooke's Law Visual)</h3>
+<div class="graph">
+<svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg">
+<rect width="440" height="300" fill="#101018" rx="8"/>
+<line x1="60" y1="260" x2="400" y2="260" stroke="#3a3a50" stroke-width="1.5"/>
+<line x1="60" y1="260" x2="60" y2="20" stroke="#3a3a50" stroke-width="1.5"/>
+<text x="230" y="290" fill="#7a7a98" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">Extension Δl</text>
+<text x="20" y="140" fill="#7a7a98" font-family="IBM Plex Mono" font-size="11" text-anchor="middle" transform="rotate(-90,20,140)">Force F</text>
+<!-- linear region -->
+<line x1="60" y1="260" x2="220" y2="100" stroke="#4d8aff" stroke-width="2.5"/>
+<!-- beyond proportionality limit -->
+<path d="M220,100 Q260,70 300,55 Q340,50 380,52" stroke="#4d8aff" stroke-width="2.5" fill="none"/>
+<!-- P point -->
+<circle cx="220" cy="100" r="4" fill="#ffc640"/>
+<text x="228" y="95" fill="#ffc640" font-family="IBM Plex Mono" font-size="10">P (limit of proportionality)</text>
+<!-- gradient label -->
+<text x="100" y="200" fill="#3dd6c8" font-family="IBM Plex Mono" font-size="10" transform="rotate(-40,100,200)">gradient = k</text>
+<!-- area shading -->
+<polygon points="60,260 220,100 220,260" fill="rgba(77,138,255,0.08)" stroke="none"/>
+<text x="130" y="230" fill="#4d8aff" font-family="IBM Plex Mono" font-size="9">area = elastic PE</text>
+<text x="130" y="244" fill="#4d8aff" font-family="IBM Plex Mono" font-size="9">= ½FΔl = ½kΔl²</text>
+</svg>
+<div class="graph-cap">Force-extension graph: linear region obeys Hooke's law. Area = elastic PE stored.</div>
+</div>
+
+<h3>Damped Oscillation Graph</h3>
+<div class="graph">
+<svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+<rect width="500" height="200" fill="#101018" rx="8"/>
+<line x1="30" y1="100" x2="480" y2="100" stroke="#2a2a3d" stroke-width="1"/>
+<text x="490" y="104" fill="#7a7a98" font-family="IBM Plex Mono" font-size="9">t</text>
+<!-- exponential envelope -->
+<path d="M40,30 Q120,42 200,55 Q300,68 400,80 L470,88" stroke="#ff5c5c" stroke-width="1" stroke-dasharray="4,3" fill="none"/>
+<path d="M40,170 Q120,158 200,145 Q300,132 400,120 L470,112" stroke="#ff5c5c" stroke-width="1" stroke-dasharray="4,3" fill="none"/>
+<text x="415" y="78" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="8">exponential envelope</text>
+<!-- oscillation -->
+<path d="M40,30 Q55,100 70,170 Q85,100 100,42 Q115,100 130,155 Q145,100 160,50 Q175,100 190,148 Q205,100 220,58 Q235,100 250,142 Q265,100 280,65 Q295,100 310,135 Q325,100 340,72 Q355,100 370,128 Q385,100 400,80 Q415,100 430,120 Q445,100 460,90 Q475,100 485,95" stroke="#b06cff" stroke-width="2" fill="none"/>
+<text x="250" y="20" fill="#b06cff" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">Light damping: amplitude decays exponentially</text>
+</svg>
+<div class="graph-cap">Damped oscillations: amplitude decreases exponentially (NOT linearly)</div>
+</div>
+
+<h3>Free Fall Velocity-Time Graph</h3>
+<div class="graph">
+<svg viewBox="0 0 440 250" xmlns="http://www.w3.org/2000/svg">
+<rect width="440" height="250" fill="#101018" rx="8"/>
+<line x1="60" y1="220" x2="400" y2="220" stroke="#3a3a50" stroke-width="1.5"/>
+<line x1="60" y1="220" x2="60" y2="20" stroke="#3a3a50" stroke-width="1.5"/>
+<text x="230" y="245" fill="#7a7a98" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">time</text>
+<text x="20" y="120" fill="#7a7a98" font-family="IBM Plex Mono" font-size="10" text-anchor="middle" transform="rotate(-90,20,120)">velocity</text>
+<!-- without air resistance: straight line -->
+<line x1="60" y1="220" x2="350" y2="40" stroke="#4d8aff" stroke-width="2"/>
+<text x="240" y="85" fill="#4d8aff" font-family="IBM Plex Mono" font-size="9">no air resistance (a = g = const)</text>
+<!-- with air resistance: curve to terminal velocity -->
+<path d="M60,220 Q120,140 200,90 Q280,62 350,55 L400,55" stroke="#ffc640" stroke-width="2" fill="none"/>
+<text x="355" y="48" fill="#ffc640" font-family="IBM Plex Mono" font-size="9">terminal velocity</text>
+<!-- terminal v line -->
+<line x1="200" y1="55" x2="400" y2="55" stroke="#7a7a98" stroke-width="0.8" stroke-dasharray="3,3"/>
+<text x="300" y="75" fill="#7a7a98" font-family="IBM Plex Mono" font-size="8">gradient → 0 (a → 0)</text>
+<!-- annotation -->
+<text x="100" y="180" fill="#3dd6c8" font-family="IBM Plex Mono" font-size="8">initial gradient = g</text>
+<text x="100" y="194" fill="#3dd6c8" font-family="IBM Plex Mono" font-size="8">(drag is small at low v)</text>
+</svg>
+<div class="graph-cap">Falling with air resistance: velocity increases but approaches terminal velocity where drag = weight</div>
+</div>
+
+<h3>Carnot Cycle on p-V Diagram</h3>
+<div class="graph">
+<svg viewBox="0 0 440 300" xmlns="http://www.w3.org/2000/svg">
+<rect width="440" height="300" fill="#101018" rx="8"/>
+<line x1="60" y1="260" x2="400" y2="260" stroke="#3a3a50" stroke-width="1.5"/>
+<line x1="60" y1="260" x2="60" y2="20" stroke="#3a3a50" stroke-width="1.5"/>
+<text x="230" y="290" fill="#7a7a98" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">Volume V</text>
+<text x="20" y="140" fill="#7a7a98" font-family="IBM Plex Mono" font-size="11" text-anchor="middle" transform="rotate(-90,20,140)">Pressure p</text>
+<!-- A (top left) -->
+<circle cx="120" cy="60" r="4" fill="#ffc640"/>
+<text x="105" y="52" fill="#ffc640" font-family="IBM Plex Mono" font-size="10">A</text>
+<!-- B (top right) -->
+<circle cx="250" cy="90" r="4" fill="#ffc640"/>
+<text x="258" y="85" fill="#ffc640" font-family="IBM Plex Mono" font-size="10">B</text>
+<!-- C (bottom right) -->
+<circle cx="320" cy="190" r="4" fill="#ffc640"/>
+<text x="328" y="185" fill="#ffc640" font-family="IBM Plex Mono" font-size="10">C</text>
+<!-- D (bottom left) -->
+<circle cx="170" cy="170" r="4" fill="#ffc640"/>
+<text x="155" y="165" fill="#ffc640" font-family="IBM Plex Mono" font-size="10">D</text>
+<!-- A→B isothermal expansion (T_H) -->
+<path d="M120,60 Q180,68 250,90" stroke="#ff5c5c" stroke-width="2" fill="none"/>
+<text x="185" y="58" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="9">isothermal T_H</text>
+<text x="185" y="70" fill="#ff5c5c" font-family="IBM Plex Mono" font-size="8">(absorbs Q_H)</text>
+<!-- B→C adiabatic expansion -->
+<path d="M250,90 Q280,130 320,190" stroke="#b06cff" stroke-width="2" fill="none"/>
+<text x="300" y="130" fill="#b06cff" font-family="IBM Plex Mono" font-size="9">adiabatic</text>
+<!-- C→D isothermal compression (T_C) -->
+<path d="M320,190 Q240,180 170,170" stroke="#4d8aff" stroke-width="2" fill="none"/>
+<text x="220" y="200" fill="#4d8aff" font-family="IBM Plex Mono" font-size="9">isothermal T_C</text>
+<text x="220" y="212" fill="#4d8aff" font-family="IBM Plex Mono" font-size="8">(rejects Q_C)</text>
+<!-- D→A adiabatic compression -->
+<path d="M170,170 Q145,120 120,60" stroke="#b06cff" stroke-width="2" fill="none"/>
+<text x="110" y="120" fill="#b06cff" font-family="IBM Plex Mono" font-size="9">adiabatic</text>
+<!-- W = area -->
+<text x="200" y="140" fill="#3dd6c8" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">W = area</text>
+</svg>
+<div class="graph-cap">Carnot cycle: A→B isothermal expansion, B→C adiabatic expansion, C→D isothermal compression, D→A adiabatic compression</div>
+</div>
+
+<h3>Understanding p-V Diagram Areas</h3>
+<p>The area enclosed by a cycle on a p-V diagram equals the net work done per cycle. Clockwise loop = heat engine (work done BY gas). Anticlockwise loop = refrigerator (work done ON gas).</p>
+<p>For any single process, the area under the curve from \(V_1\) to \(V_2\) = work done by the gas in that process.</p>
+
+<h3>Sign Convention Summary for Thermodynamics</h3>
+<table>
+<tr><th>Quantity</th><th>Positive when</th><th>Negative when</th></tr>
+<tr><td>Q (heat)</td><td>Heat flows INTO system</td><td>Heat flows OUT of system</td></tr>
+<tr><td>\(W_{\text{by gas}}\)</td><td>Gas EXPANDS (does work on surroundings)</td><td>Gas is COMPRESSED</td></tr>
+<tr><td>\(W_{\text{on gas}}\)</td><td>Gas is COMPRESSED</td><td>Gas EXPANDS</td></tr>
+<tr><td>ΔU</td><td>Temperature increases</td><td>Temperature decreases</td></tr>
+</table>
+<div class="kp">The textbook uses \(\Delta U = Q + W_{\text{on}}\). Some textbooks use \(\Delta U = Q - W_{\text{by}}\). These are equivalent since \(W_{\text{on}} = -W_{\text{by}}\). Just be consistent with whichever your teacher uses.</div>
+
+<h3>Moment Problems: Strategy Guide</h3>
+<p>1. Draw a clear diagram with ALL forces and their positions.</p>
+<p>2. Choose a pivot point (ideally where an unknown force acts — it then has zero moment).</p>
+<p>3. Classify each force as CW or ACW relative to your chosen pivot.</p>
+<p>4. Write: sum of CW moments = sum of ACW moments.</p>
+<p>5. Solve for the unknown.</p>
+<p>6. Use vertical/horizontal equilibrium (\(\sum F = 0\)) to find remaining unknowns.</p>
+
+<h3>SHM Quick Decision Tree</h3>
+<p>Is the object oscillating? → Check if \(a \propto -x\) (proportional to displacement, opposite direction).</p>
+<p>If yes → it's SHM. Then \(\omega^2 = |a|/|x|\) at any point, or use the gradient of the a-x graph.</p>
+<p>What kind of oscillator?</p>
+<p>Spring-mass: \(\omega = \sqrt{k/m}\). Pendulum: \(\omega = \sqrt{g/l}\). Something else: derive from restoring force.</p>
+<p>To find velocity at a given displacement: \(v = \omega\sqrt{A^2 - x^2}\).</p>
+<p>To find displacement at a given time: \(x = A\sin(\omega t)\) or \(A\cos(\omega t)\) depending on initial conditions.</p>
+
+<h3>Bernoulli vs Continuity: When to Use Which</h3>
+<p><strong>Continuity equation</strong> (\(A_1v_1 = A_2v_2\)): use whenever you have a pipe or channel that changes cross-section. Gives you the speed at any point if you know the speed at another point.</p>
+<p><strong>Bernoulli's equation</strong>: use to relate pressure, speed, and height at two different points on a streamline. Typically use AFTER continuity to find pressures.</p>
+<p><strong>Torricelli</strong> (\(v = \sqrt{2gh}\)): special case of Bernoulli for a tank with a hole. The "shortcut" when both openings are at atmospheric pressure.</p>
+
+<h3>Stress-Strain: What the Exam Wants</h3>
+<p>Common exam tasks:</p>
+<p>1. Calculate σ, ε, E from given F, A, Δl, l₀ — straightforward plug-in.</p>
+<p>2. Identify P, E, yield, UTS on a stress-strain graph — know the definitions.</p>
+<p>3. Determine whether material is brittle or ductile from the graph — brittle breaks near elastic limit with no plastic region.</p>
+<p>4. Calculate energy stored — area under F-x graph = ½FΔl (linear region only).</p>
+<p>5. Compare force-extension vs stress-strain — F-x depends on sample dimensions, σ-ε is material only.</p>
+
+<h3>Heat Engine: What the Exam Wants</h3>
+<p>1. Calculate efficiency from Q_H and Q_C (or from T_H and T_C for Carnot).</p>
+<p>2. Apply first law to a specific process (identify which variable is zero/constant).</p>
+<p>3. Identify processes on a p-V diagram.</p>
+<p>4. Calculate work from p-V diagram (area under curve or p × ΔV for isobaric).</p>
+<p>5. Explain why real engines are less efficient than Carnot.</p>
+
+</div></div>
+
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+  renderMathInElement(document.body,{
+    delimiters:[
+      {left:"$$",right:"$$",display:true},
+      {left:"\\(",right:"\\)",display:false}
+    ],
+    throwOnError:false
+  });
+});
+</script>
+</body>
+</html>
